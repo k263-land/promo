@@ -837,10 +837,8 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
   <div class="hd">
     <div class="hd-left">
       <span class="eyebrow">전자랜드 · 판촉 종합 공지 <span style="background:#B07C1F;color:#fff;border-radius:5px;padding:1px 8px;margin-left:6px;letter-spacing:.04em">통합본</span></span>
-      <h1 id="hdTitle">'26.7월 <span class="em">삼성ㆍLG 금액대성 판촉</span> 종합</h1>
+      <h1 id="hdTitle"><span class="em">삼성ㆍLG 금액대성 판촉</span> 종합</h1>
       <div class="hd-meta" id="hdMeta">
-        <span>작성 <b>26.07.16</b></span>
-        <span>판촉 <b>7종</b> (LG 4 · 삼성 3)</span>
       </div>
     </div>
     <div class="hd-actions">
@@ -931,7 +929,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
 
 <footer>
   ㆍ본 가이드는 주차 단위로 대상지점이 추가 업데이트됩니다. 최신 버전 여부를 확인 후 안내 바랍니다.<br>
-  ㆍ대상 여부·조건 관련 문의 : 상품기획그룹 &nbsp;|&nbsp; 출처 : LGE-전자랜드 '26.7월 판촉 공문 4종 (26.07.16 기준)
+  ㆍ대상 여부·조건 관련 문의 : 상품기획그룹 &nbsp;|&nbsp; 출처 : 월별 메이커 판촉 공문 (조회월 기준)
 </footer>
 </div>
 
@@ -945,7 +943,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261228";
+const APP_VER = "261229";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1353,7 +1351,7 @@ function renderLO(brand){
     ["지급",mm(mNum+1)+"월末~"+mm(mNum+2)+"월初","카드사별 상이",0]
   ];
   var flowHtml=flow.map(function(f){return "<div class='step"+(f[3]?" hot":"")+"'><div class='t'>"+f[0]+"</div><div class='d'>"+f[1]+"<span class='dm'>"+f[2]+"</span></div></div>";}).join("");
-  var flowNote=(DV.head||'')+" — 26."+mNum+"월 판매건은 <b>"+lastM+"월까지 인도 완료 必</b> · "+(C.deliverNote||'');
+  var flowNote=(DV.head||'')+" — "+_Y(mk)+"."+mNum+"월 판매건은 <b>"+lastM+"월까지 인도 완료 必</b> · "+(C.deliverNote||'');
 
   var cautHtml=((brand==='lg' ? C.abuse_lg : C.abuse_ss) || C.abuse || []).filter(Boolean).map(function(c,i){return "<li><span class='num'>"+(i+1)+"</span>"+c+"</li>";}).join("");
   var itemCondExtraArr = (brand==='lg' ? C.itemCondExtra_lg : C.itemCondExtra_ss) || [];
@@ -1510,32 +1508,31 @@ function ssDeliverInfo(mk){
 }
 /* ★261001 삼성 지급기준 변경(10월 판매분~) — 판매월 기준 2회 묶음 지급.
    ① 당월~M+1 인도분 → 1차(M+2월 반영) / ② M+2~M+3 인도분 → 2차(M+4월 반영). 데이터 payRule:"bundle2" 월에만 적용(이전 월 불변). */
-function ssYM(m,k){ var t=m+k-1; return {mo:(t%12)+1, yr:26+Math.floor(t/12)}; }
-function ssYMl(m,k){ var x=ssYM(m,k); return x.yr+"."+x.mo+"월"; }
+function ssYM(mk,k){ var t=parseInt(mk.split("-")[1],10)+k-1; return {mo:(t%12)+1, yr:parseInt(_Y(mk),10)+Math.floor(t/12)}; }
+function ssYMl(mk,k){ var x=ssYM(mk,k); return x.yr+"."+x.mo+"월"; }
 function ssBundleInfo(mk){
   var m=parseInt(mk.split('-')[1],10);
-  var mo=function(k){ return ssYM(m,k).mo+"월"; };
-  var deliverHead="<span style='color:var(--lg-red)'>"+_Y(mk)+"."+m+"월</span> 판매건은 <b>"+ssYMl(m,3)+"까지</b> 인도 완료 必 — 판매월 기준 <b>2회 묶음 지급</b> (판매월 포함 4개월 이내 인도건 인정)";
+  var mo=function(k){ return ssYM(mk,k).mo+"월"; };
+  var deliverHead="<span style='color:var(--lg-red)'>"+_Y(mk)+"."+m+"월</span> 판매건은 <b>"+ssYMl(mk,3)+"까지</b> 인도 완료 必 — 판매월 기준 <b>2회 묶음 지급</b> (판매월 포함 4개월 이내 인도건 인정)";
   var flow=[
     ["판매",_Y(mk)+"."+m+"월","행사기간 내",1],
-    ["인도 ①",ssYMl(m,0).replace("월","")+"~"+mo(1),"1차 · 당월~M+1 인도분",1],
-    ["인도 ②",ssYMl(m,2).replace("월","")+"~"+ssYMl(m,3),"2차 · M+2~M+3 인도분",1],
-    ["반영","①"+ssYMl(m,2)+" ②"+ssYMl(m,4),"묶음별 C/B 반영",0],
+    ["인도 ①",ssYMl(mk,0).replace("월","")+"~"+mo(1),"1차 · 당월~M+1 인도분",1],
+    ["인도 ②",ssYMl(mk,2).replace("월","")+"~"+ssYMl(mk,3),"2차 · M+2~M+3 인도분",1],
+    ["반영","①"+ssYMl(mk,2)+" ②"+ssYMl(mk,4),"묶음별 C/B 반영",0],
     ["지급","①"+mo(2)+"末~"+mo(3)+"初 ②"+mo(4)+"末~"+mo(5)+"初","카드사별 상이",0]
   ];
-  return {deliverHead:deliverHead, flow:flow, flowNote:"<b>"+ssYMl(m,4)+" 이후 인도건은 지급 불가</b> ("+ssYMl(m,3)+"까지 인도 완료 必)"};
+  return {deliverHead:deliverHead, flow:flow, flowNote:"<b>"+ssYMl(mk,4)+" 이후 인도건은 지급 불가</b> ("+ssYMl(mk,3)+"까지 인도 완료 必)"};
 }
 function ssBundleTable(mk){
-  var m=parseInt(mk.split('-')[1],10);
-  var mo=function(k){ return ssYM(m,k).mo+"월"; };
+  var mo=function(k){ return ssYM(mk,k).mo+"월"; };
   var rows=[[0,1,2,"+1개월 지연"],[1,1,2,"동일"],[2,2,4,"+1개월 지연"],[3,2,4,"동일"]].map(function(r){
     var delay=r[3]!=="동일", pay=mo(r[2])+"末~"+mo(r[2]+1)+"初";
-    return "<tr><td>"+ssYMl(m,r[0])+"</td><td>"+(r[1]===1?"① 1차":"② 2차")+"</td><td>"+ssYMl(m,r[2])+"</td><td>"+pay+"</td>"+
+    return "<tr><td>"+ssYMl(mk,r[0])+"</td><td>"+(r[1]===1?"① 1차":"② 2차")+"</td><td>"+ssYMl(mk,r[2])+"</td><td>"+pay+"</td>"+
            "<td class='"+(delay?"pb-delay":"pb-same")+"'>"+r[3]+"</td></tr>";
   }).join("");
   return "<div class='pb-wrap'><div class='pb-t'>지급시점 안내 (인도월별)</div>"+
     "<div class='dm-tbl-wrap'><table class='dm-tbl pb-tbl'><thead><tr><th>인도월</th><th>묶음</th><th>반영</th><th>지급</th><th>기존 대비</th></tr></thead><tbody>"+rows+"</tbody></table></div>"+
-    "<div class='pb-warn'>⚠ 지급일정은 <b>카드사별 상이</b> · 당월("+ssYMl(m,0)+")·M+2월("+ssYMl(m,2)+") 인도분은 지급이 <b>1개월 지연</b>되므로 <b>고객 안내 시 지급시점을 반드시 고지</b></div></div>";
+    "<div class='pb-warn'>⚠ 지급일정은 <b>카드사별 상이</b> · 당월("+ssYMl(mk,0)+")·M+2월("+ssYMl(mk,2)+") 인도분은 지급이 <b>1개월 지연</b>되므로 <b>고객 안내 시 지급시점을 반드시 고지</b></div></div>";
 }
 function _Y(mk){ return String(mk||"2026-01").slice(2,4); }
 function YM(mk,n){ var y=parseInt(String(mk).slice(2,4),10), b=parseInt(String(mk).slice(5,7),10); return (n<b?y+1:y)+"."+n; }
@@ -2522,7 +2519,7 @@ async function loadMonth(month, isFirst){
       // ★ 임원 세션 유지 — 재방문 시 비밀번호·코드게이트 모두 생략, 바로 전지점 진입
       SCOPE = resolveScope("9999");
       hState.week=0; hState.region=""; hState.q=""; hSearched=false;
-      initHome(); showScopeBadge(); buildMonthBar(); applyMonthUI();
+      initHome(); go("home"); buildMonthBar(); applyMonthUI();
     } else if(META && META.gate_enabled && META.gate_hash){
       const prevHash = sessionStorage.getItem("promo_gate");
       const ok = prevHash===META.gate_hash;
@@ -2752,7 +2749,7 @@ function showPassGate(onPass, changed){
       d.remove(); document.body.style.overflow="";
       SCOPE = resolveScope("9999");
       hState.week=0; hState.region=""; hState.q=""; hSearched=false;
-      initHome(); showScopeBadge(); buildMonthBar(); applyMonthUI();
+      initHome(); go("home"); buildMonthBar(); applyMonthUI();
     } else if(v && passHash(v)===META.gate_hash){
       try{ sessionStorage.setItem("promo_gate", META.gate_hash); }catch(e){}
       d.remove(); document.body.style.overflow="";
@@ -2786,7 +2783,7 @@ function showGate(){
   document.body.style.overflow="hidden";
   const inp=$("#gateInput"), err=$("#gateErr"), np=$("#gateNoPromo"), btn=$("#gateBtn");
   let pendingCode=null;
-  const enterAs=(sc)=>{ SCOPE=sc; d.remove(); document.body.style.overflow=""; initHome(); showScopeBadge(); buildMonthBar(); };
+  const enterAs=(sc)=>{ SCOPE=sc; d.remove(); document.body.style.overflow=""; initHome(); go("home"); buildMonthBar(); };
   const submit=()=>{
     if(inp.value.trim()==="999999"){
       d.remove(); document.body.style.overflow="";
@@ -2878,7 +2875,7 @@ function go(view, filterCode){
     $("#view-home").classList.add("active");
     $("#view-promo").classList.remove("active");
     $("#btnBack").style.display="none";
-    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):"'26.7월"} <span class='em'>삼성ㆍLG 금액대성 판촉</span> 종합`;
+    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>삼성ㆍLG 금액대성 판촉</span> 종합`;
     {let lgN=PROMO_ORDER.filter(p=>PROMOS[p].brand==="lg").length, ssN=PROMO_ORDER.filter(p=>PROMOS[p].brand==="ss").length, ckN=0;
     if(typeof DAPUM_DATA!=="undefined" && DAPUM_DATA[CUR_MONTH] && DAPUM_DATA[CUR_MONTH].items) lgN++;
     if(typeof GUDOK_DATA!=="undefined" && GUDOK_DATA[CUR_MONTH] && GUDOK_DATA[CUR_MONTH].items) lgN++;
@@ -2900,7 +2897,7 @@ function go(view, filterCode){
     $("#view-home").classList.remove("active");
     $("#view-promo").classList.add("active");
     $("#btnBack").style.display="";
-    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):"'26.7월"} <span class='em'>LG 월 다품목</span> · 참고`;
+    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>LG 월 다품목</span> · 참고`;
     $("#hdMeta").innerHTML=`<span><b>참고</b> 조회형 (운영안 열람)</span>`;
   } else if(view==="gudok"){
     currentPromo="gudok";
@@ -2909,7 +2906,7 @@ function go(view, filterCode){
     $("#view-home").classList.remove("active");
     $("#view-promo").classList.add("active");
     $("#btnBack").style.display="";
-    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):"'26.7월"} <span class='em'>LG 구독FST</span>`;
+    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>LG 구독FST</span>`;
     $("#hdMeta").innerHTML=`<span>구독 품목수별 <b>정액 C/B</b></span>`;
   } else if(view==="ss_smart" || view==="ss_hm"){
     currentPromo=view;
