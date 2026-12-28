@@ -945,7 +945,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261107";
+const APP_VER = "261228";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -3386,7 +3386,7 @@ function mfSearch(){
       var B=LW[wk]&&LW[wk].brands[c[1]]; if(!B) return;
       ["big","small"].forEach(function(g){
         (B[g]||[]).forEach(function(blk){ blk.models.forEach(function(m){
-          put(m.model,c[0],(g==="big"?"대형 ":"소형 ")+blk.item,blk.cb||""); }); });
+          put(m.model,c[0],(g==="big"?"대형 ":"소형 ")+blk.item,m.amt||blk.cb||""); }); });
       });
     });
   }
@@ -3534,7 +3534,7 @@ function buildModelDetail(){
     [["lo_lg","lg"],["lo_ss","ss"]].forEach(function(c){
       var B=LW[wk]&&LW[wk].brands[c[1]]; if(!B) return;
       ["big","small"].forEach(function(g){
-        (B[g]||[]).forEach(function(blk){ blk.models.forEach(function(m){ put(m.model,c[0],blk.item,blk.cb||""); }); });
+        (B[g]||[]).forEach(function(blk){ blk.models.forEach(function(m){ put(m.model,c[0],blk.item,m.amt||blk.cb||""); }); });
       });
     });
   }
