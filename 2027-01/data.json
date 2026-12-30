@@ -2,7 +2,8 @@
  "months": {
   "promo_order": [
    "inshop",
-   "close_mv"
+   "close_mv",
+   "ss_issue"
   ],
   "promos": {
    "inshop": {
@@ -192,6 +193,89 @@
      "<b>일시불 캐시백 대상 1건</b> 포함 필수",
      "구독 판매건 <b>출하가</b> 적용(전자랜드 전산기준)"
     ]
+   },
+   "ss_issue": {
+    "brand": "ss",
+    "name": "삼성 금액대별",
+    "cardLast": true,
+    "title": "'27.1월 <span class='em'>삼성 금액대별</span> 캐시백",
+    "weekly": true,
+    "meta": "운영 <b>주차 단위</b> · 금~월 4일간 · 1주차(1/1~1/4)·2주차(1/8~1/11)·3주차(1/15~1/18) 각 <b>20개점</b>(동일 지점)",
+    "dataFile": "data/ss_issue.json",
+    "cbHead": [
+     "700 ↑",
+     "1,000 ↑",
+     "1,200 ↑",
+     "1,500 ↑",
+     "2,000 ↑"
+    ],
+    "cbRows": [],
+    "cbSum": [
+     "캐시백 (4%)",
+     "28만",
+     "40만",
+     "48만",
+     "60만",
+     "80만"
+    ],
+    "cbTitle": "판촉 내용 — 700만 이상 구매 시 금액대별 캐시백",
+    "cbNote": "삼성 품목 中 <b style='color:var(--lg-red)'>2품목 이상 구매 필수</b> (1품목만으로 700만 이상이어도 지급 불가)",
+    "exclude": "<span class='hl'>확인 중 — 확정되면 안내</span>",
+    "excludeSub": "※ 구독 금액 합산 여부 포함 · 확정 전에는 <b>판매 전 상품기획그룹에 확인</b>",
+    "cardTags": [
+     "삼성",
+     "롯데",
+     "NH농협",
+     "신한",
+     "우리"
+    ],
+    "cardOff": [
+     "국민",
+     "현대"
+    ],
+    "cardSub": "※ 27.1월 전 판촉 <b>5대 카드</b> 공통 적용 (하나·국민·현대 제외)",
+    "deliverHead": "<span style='color:var(--lg-red)'>27.1월</span> 판매건은 <b>27.4월까지</b> 인도 완료 必 (판매월 포함 4개월 이내 인도건 인정)",
+    "flow": [
+     [
+      "판매",
+      "27.1월",
+      "행사기간 내",
+      1
+     ],
+     [
+      "인도 ①",
+      "27.1~2월",
+      "1차 · 당월~M+1 인도분",
+      1
+     ],
+     [
+      "인도 ②",
+      "27.3~4월",
+      "2차 · M+2~M+3 인도분",
+      1
+     ],
+     [
+      "반영",
+      "① 27.3월<br>② 27.5월",
+      "묶음별 C/B 반영",
+      0
+     ],
+     [
+      "지급",
+      "① 3월末~4월初<br>② 5월末~6월初",
+      "카드사별 상이",
+      0
+     ]
+    ],
+    "flowNote": "<b>27.5월 이후 인도건은 지급 불가</b> (27.4월 말까지 인도 완료 必)",
+    "cautions": [
+     "행사기간 內 판매 및 인도조건 內 배송 완료건 한정 지급",
+     "동일품목 <b>3대 이상</b> 구매건 제외",
+     "전표당 인수처 <b>1곳까지만</b> 인정 (우편번호 1개 이상 제외)",
+     "동일 고객번호 지급제외",
+     "특판성 의심 전표 지급제외"
+    ],
+    "payRule": "bundle2"
    }
   },
   "data": {
@@ -398,6 +482,548 @@
      "code": "300240",
      "start": "2027-01-08",
      "end": "2027-01-21",
+     "note": "확정"
+    }
+   ],
+   "ss_issue": [
+    {
+     "week": 1,
+     "region": "중부",
+     "store": "대전본점",
+     "code": "300430",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서부",
+     "store": "익산점",
+     "code": "300150",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "경북",
+     "store": "오광장점",
+     "code": "300250",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서울",
+     "store": "용산본점",
+     "code": "300010",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "남부",
+     "store": "상남점",
+     "code": "300270",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "남부",
+     "store": "진주성점",
+     "code": "300840",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서부",
+     "store": "상무점",
+     "code": "300930",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "부산",
+     "store": "대연점",
+     "code": "301150",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "부산",
+     "store": "울산삼산점",
+     "code": "300060",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "중부",
+     "store": "분평점",
+     "code": "300300",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "부산",
+     "store": "화명점",
+     "code": "300940",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "중부",
+     "store": "중리점",
+     "code": "300440",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서부",
+     "store": "인후점",
+     "code": "300470",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "남부",
+     "store": "도동점",
+     "code": "300950",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서부",
+     "store": "서신점",
+     "code": "300080",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서부",
+     "store": "덕진점",
+     "code": "301410",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "경인",
+     "store": "중동점",
+     "code": "300410",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "경북",
+     "store": "죽전점",
+     "code": "300330",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서울",
+     "store": "일산점",
+     "code": "300400",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "서울",
+     "store": "운정점",
+     "code": "301500",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "중부",
+     "store": "대전본점",
+     "code": "300430",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서부",
+     "store": "익산점",
+     "code": "300150",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "경북",
+     "store": "오광장점",
+     "code": "300250",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서울",
+     "store": "용산본점",
+     "code": "300010",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "남부",
+     "store": "상남점",
+     "code": "300270",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "남부",
+     "store": "진주성점",
+     "code": "300840",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서부",
+     "store": "상무점",
+     "code": "300930",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "부산",
+     "store": "대연점",
+     "code": "301150",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "부산",
+     "store": "울산삼산점",
+     "code": "300060",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "중부",
+     "store": "분평점",
+     "code": "300300",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "부산",
+     "store": "화명점",
+     "code": "300940",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "중부",
+     "store": "중리점",
+     "code": "300440",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서부",
+     "store": "인후점",
+     "code": "300470",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "남부",
+     "store": "도동점",
+     "code": "300950",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서부",
+     "store": "서신점",
+     "code": "300080",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서부",
+     "store": "덕진점",
+     "code": "301410",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "경인",
+     "store": "중동점",
+     "code": "300410",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "경북",
+     "store": "죽전점",
+     "code": "300330",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서울",
+     "store": "일산점",
+     "code": "300400",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 2,
+     "region": "서울",
+     "store": "운정점",
+     "code": "301500",
+     "start": "2027-01-08",
+     "end": "2027-01-11",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "중부",
+     "store": "대전본점",
+     "code": "300430",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서부",
+     "store": "익산점",
+     "code": "300150",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "경북",
+     "store": "오광장점",
+     "code": "300250",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서울",
+     "store": "용산본점",
+     "code": "300010",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "남부",
+     "store": "상남점",
+     "code": "300270",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "남부",
+     "store": "진주성점",
+     "code": "300840",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서부",
+     "store": "상무점",
+     "code": "300930",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "부산",
+     "store": "대연점",
+     "code": "301150",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "부산",
+     "store": "울산삼산점",
+     "code": "300060",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "중부",
+     "store": "분평점",
+     "code": "300300",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "부산",
+     "store": "화명점",
+     "code": "300940",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "중부",
+     "store": "중리점",
+     "code": "300440",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서부",
+     "store": "인후점",
+     "code": "300470",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "남부",
+     "store": "도동점",
+     "code": "300950",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서부",
+     "store": "서신점",
+     "code": "300080",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서부",
+     "store": "덕진점",
+     "code": "301410",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "경인",
+     "store": "중동점",
+     "code": "300410",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "경북",
+     "store": "죽전점",
+     "code": "300330",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서울",
+     "store": "일산점",
+     "code": "300400",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
+     "note": "확정"
+    },
+    {
+     "week": 3,
+     "region": "서울",
+     "store": "운정점",
+     "code": "301500",
+     "start": "2027-01-15",
+     "end": "2027-01-18",
      "note": "확정"
     }
    ]
@@ -3419,58 +4045,68 @@
     "구독 판매건은 금액합산 제외"
    ],
    "change": [
-    "ㆍ<b style='color:var(--lg-red)'>자급제폰 품목 신규 추가</b> (88모델) — 품목수 1품목으로 인정",
+    "ㆍ<b style='color:var(--ss-blue)'>판촉명 변경</b> — 스마트 패키지(삼.스.패) → <b>삼세페 패키지</b>",
+    "ㆍ<b style='color:var(--lg-red)'>자급제폰 품목 신규 추가</b> (97모델) — 품목수 1품목으로 인정",
     "ㆍ품목수 구간 혜택 <b>상향</b> (최대 540만 → <b>650만</b>) — 5품목 및 7품목 이상 전 구간 상향 (2·3·4·6품목 동일)",
-    "ㆍ대상모델 1,055개 (12월 896개) — 추가 159개: 자급제폰 88 · 에어컨 55 · 세탁건조기 9 · 전기레인지 4 · 모니터 3 / 제외 없음 · 라이트 모델 10개 동일"
+    "ㆍ대상모델 1,064개 (12월 896개) — 추가 168개: 자급제폰 97 · 에어컨 55 · 세탁건조기 9 · 전기레인지 4 · 모니터 3 / 제외 없음 · 라이트 모델 10개 동일"
    ],
-   "modelCaution": "스마트모니터 <b>LS43FM703UKXKR</b>·<b>LS32FM700MKXKR</b>은 무빙스타일 동시구매 건에 限해 삼스패 적용 — 무빙스탠드 <b>HA-MTS2S43WHT</b>(43형)·<b>HA-MTS2S32WRM</b>(32형)과 <b>동일 전표번호 내 등록</b> 필수 (전산 세트코드 <b>LS43FM703U-2WL</b>·<b>LS32FM700M-2ML</b>)",
+   "modelCaution": "스마트모니터 <b>LS43FM703UKXKR</b>·<b>LS32FM700MKXKR</b>은 무빙스타일 동시구매 건에 限해 삼세페 패키지 적용 — 무빙스탠드 <b>HA-MTS2S43WHT</b>(43형)·<b>HA-MTS2S32WRM</b>(32형)과 <b>동일 전표번호 내 등록</b> 필수 (전산 세트코드 <b>LS43FM703U-2WL</b>·<b>LS32FM700M-2ML</b>)",
    "items": {
     "자급제폰": [
      "SM-S942NLBEKOO",
+     "SM-S942NZDEKOO",
      "SM-S942NZKEKOO",
+     "SM-S942NZSEKOO",
      "SM-S942NZVEKOO",
      "SM-S942NZWEKOO",
      "SM-S942NLBFKOO",
+     "SM-S942NZDFKOO",
      "SM-S942NZKFKOO",
+     "SM-S942NZSFKOO",
      "SM-S942NZVFKOO",
      "SM-S942NZWFKOO",
      "SM-S947NLBAKOO",
+     "SM-S947NZDAKOO",
      "SM-S947NZKAKOO",
+     "SM-S947NZSAKOO",
      "SM-S947NZVAKOO",
      "SM-S947NZWAKOO",
      "SM-S947NLBEKOO",
+     "SM-S947NZDEKOO",
      "SM-S947NZKEKOO",
+     "SM-S947NZSEKOO",
      "SM-S947NZVEKOO",
      "SM-S947NZWEKOO",
+     "SM-S948NLBAKOO",
      "SM-S948NLBBKOO",
+     "SM-S948NZDBKOO",
+     "SM-S948NZKAKOO",
      "SM-S948NZKBKOO",
+     "SM-S948NZSBKOO",
+     "SM-S948NZVAKOO",
      "SM-S948NZVBKOO",
+     "SM-S948NZWAKOO",
      "SM-S948NZWBKOO",
-     "SM-S948NLBWKOO",
-     "SM-S948NZKWKOO",
-     "SM-S948NZVWKOO",
-     "SM-S948NZWWKOO",
-     "SM-S948NLBRKOO",
-     "SM-S948NZKRKOO",
-     "SM-S948NZVRKOO",
-     "SM-S948NZWRKOO",
-     "SM-S942NZDEKOO",
-     "SM-S942NZSEKOO",
-     "SM-S942NZDFKOO",
-     "SM-S942NZSFKOO",
-     "SM-S947NZDAKOO",
      "SM-S948NLBEKOO",
+     "SM-S948NLBWKOO",
      "SM-S948NZDWKOO",
      "SM-S948NZKEKOO",
+     "SM-S948NZKWKOO",
      "SM-S948NZSWKOO",
      "SM-S948NZVEKOO",
+     "SM-S948NZVWKOO",
      "SM-S948NZWEKOO",
+     "SM-S948NZWWKOO",
      "SM-S948NLBFKOO",
+     "SM-S948NLBRKOO",
      "SM-S948NZDRKOO",
      "SM-S948NZKFKOO",
+     "SM-S948NZKRKOO",
      "SM-S948NZSRKOO",
      "SM-S948NZVFKOO",
+     "SM-S948NZVRKOO",
      "SM-S948NZWFKOO",
+     "SM-S948NZWRKOO",
      "SM-F776NLIAKOO",
      "SM-F776NLGAKOO",
      "SM-F776NLGIKOO",
@@ -5027,22 +5663,22 @@
     "WD90H25BHY": "26년 세탁기 BESPOKE AI 콤보 (미드)",
     "WD90H25BHW": "26년 세탁기 BESPOKE AI 콤보 (미드)",
     "WD90F25AHS": "25년 세탁기 BESPOKE AI 콤보 (프리미엄)",
-    "WD90F25AHY": "세탁건조기 올인원",
-    "WD90F25AHT": "세탁건조기 올인원",
+    "WD90F25AHY": "25년 세탁기 BESPOKE AI 콤보 (프리미엄)",
+    "WD90F25AHT": "25년 세탁기 BESPOKE AI 콤보 (프리미엄)",
     "WD90F25CHB": "25년 세탁기 BESPOKE AI 콤보 (미드)",
     "WD90F25CHY": "25년 세탁기 BESPOKE AI 콤보 (미드)",
     "WD90F25CHW": "25년 세탁기 BESPOKE AI 콤보 (미드)",
-    "WF25CB8790BB": "24년 원바디 25Kg 세자투",
-    "WF25CB8790BE": "24년 원바디 25Kg 세자투",
+    "WF25CB8790BB": "24년 결합형 25Kg 세자투",
+    "WF25CB8790BE": "24년 결합형 25Kg 세자투",
     "WF25CB8895BE": "24년 분리형 25Kg Full",
     "WF25CB8895BV": "24년 분리형 25Kg Full",
-    "WF90F25ABS": "25년 원바디 25Kg Full",
-    "WF90F25ABT": "25년 원바디 25Kg Full",
-    "WF90F25ABY": "25년 원바디 25Kg Full",
-    "WF90F25BBS": "25년 원바디 25Kg 세자투",
-    "WF90F25BBT": "25년 원바디 25Kg 세자투",
-    "WF90F25BBY": "25년 원바디 25Kg 세자투",
-    "WF90F25BBW": "26년 원바디 25Kg 세자투",
+    "WF90F25ABS": "25년 결합형 25Kg Full",
+    "WF90F25ABT": "25년 결합형 25Kg Full",
+    "WF90F25ABY": "25년 결합형 25Kg Full",
+    "WF90F25BBS": "25년 결합형 25Kg 세자투",
+    "WF90F25BBT": "25년 결합형 25Kg 세자투",
+    "WF90F25BBY": "25년 결합형 25Kg 세자투",
+    "WF90F25BBW": "26년 결합형 25Kg 세자투",
     "WF90F25ADS": "25년 분리형 25Kg Full",
     "WF90F25ADT": "25년 분리형 25Kg Full",
     "WF90F25ADY": "25년 분리형 25Kg Full",
@@ -5578,10 +6214,19 @@
     "SM-F976NZWVKOO": "Fold8U 1TB",
     "SM-S741NLGWKOO": "S26 FE",
     "SM-S741NZKWKOO": "S26 FE",
-    "SM-S741NZVWKOO": "S26 FE"
+    "SM-S741NZVWKOO": "S26 FE",
+    "SM-S947NZSAKOO": "S26+ 256GB",
+    "SM-S947NZDEKOO": "S26+ 512GB",
+    "SM-S947NZSEKOO": "S26+ 512GB",
+    "SM-S948NLBAKOO": "S26 Ultra 256GB",
+    "SM-S948NZDBKOO": "S26 Ultra 256GB",
+    "SM-S948NZKAKOO": "S26 Ultra 256GB",
+    "SM-S948NZSBKOO": "S26 Ultra 256GB",
+    "SM-S948NZVAKOO": "S26 Ultra 256GB",
+    "SM-S948NZWAKOO": "S26 Ultra 256GB"
    },
    "light": {
-    "head": "스마트패키지 품목수 혜택 대상모델과 동시구매 시 <b>모델당 3만P</b> 지원",
+    "head": "삼세페 패키지 품목수 혜택 대상모델과 동시구매 시 <b>모델당 3만P</b> 지원",
     "notes": [
      "품목 내 중복적용 불가",
      "라이트모델은 최대 3품목까지 혜택 적용 가능"
@@ -5631,50 +6276,59 @@
     "자급제폰": {
      "added": [
       "SM-S942NLBEKOO",
+      "SM-S942NZDEKOO",
       "SM-S942NZKEKOO",
+      "SM-S942NZSEKOO",
       "SM-S942NZVEKOO",
       "SM-S942NZWEKOO",
       "SM-S942NLBFKOO",
+      "SM-S942NZDFKOO",
       "SM-S942NZKFKOO",
+      "SM-S942NZSFKOO",
       "SM-S942NZVFKOO",
       "SM-S942NZWFKOO",
       "SM-S947NLBAKOO",
+      "SM-S947NZDAKOO",
       "SM-S947NZKAKOO",
+      "SM-S947NZSAKOO",
       "SM-S947NZVAKOO",
       "SM-S947NZWAKOO",
       "SM-S947NLBEKOO",
+      "SM-S947NZDEKOO",
       "SM-S947NZKEKOO",
+      "SM-S947NZSEKOO",
       "SM-S947NZVEKOO",
       "SM-S947NZWEKOO",
+      "SM-S948NLBAKOO",
       "SM-S948NLBBKOO",
+      "SM-S948NZDBKOO",
+      "SM-S948NZKAKOO",
       "SM-S948NZKBKOO",
+      "SM-S948NZSBKOO",
+      "SM-S948NZVAKOO",
       "SM-S948NZVBKOO",
+      "SM-S948NZWAKOO",
       "SM-S948NZWBKOO",
-      "SM-S948NLBWKOO",
-      "SM-S948NZKWKOO",
-      "SM-S948NZVWKOO",
-      "SM-S948NZWWKOO",
-      "SM-S948NLBRKOO",
-      "SM-S948NZKRKOO",
-      "SM-S948NZVRKOO",
-      "SM-S948NZWRKOO",
-      "SM-S942NZDEKOO",
-      "SM-S942NZSEKOO",
-      "SM-S942NZDFKOO",
-      "SM-S942NZSFKOO",
-      "SM-S947NZDAKOO",
       "SM-S948NLBEKOO",
+      "SM-S948NLBWKOO",
       "SM-S948NZDWKOO",
       "SM-S948NZKEKOO",
+      "SM-S948NZKWKOO",
       "SM-S948NZSWKOO",
       "SM-S948NZVEKOO",
+      "SM-S948NZVWKOO",
       "SM-S948NZWEKOO",
+      "SM-S948NZWWKOO",
       "SM-S948NLBFKOO",
+      "SM-S948NLBRKOO",
       "SM-S948NZDRKOO",
       "SM-S948NZKFKOO",
+      "SM-S948NZKRKOO",
       "SM-S948NZSRKOO",
       "SM-S948NZVFKOO",
+      "SM-S948NZVRKOO",
       "SM-S948NZWFKOO",
+      "SM-S948NZWRKOO",
       "SM-F776NLIAKOO",
       "SM-F776NLGAKOO",
       "SM-F776NLGIKOO",
@@ -5814,9 +6468,19 @@
     }
    },
    "prevMonth": "2026-12",
-   "lightCbNote": "<b style='color:var(--ss-blue)'>라이트 모델 추가</b> = 품목당 +3만원 (품목 내 중복적용 불가)<div style='margin-top:12px;padding:14px 16px;border:2px solid var(--lg-red);border-radius:8px;background:#FDEEEE;line-height:1.75;color:var(--ink)'><div style='font-size:16px;font-weight:800;color:var(--lg-red);margin-bottom:4px'>⚠ [신규] 자급제폰 품목수 인정 — 정도판매 必</div><div>ㆍ27.1월부터 <b>자급제폰이 품목수에 추가</b>됩니다 (갤럭시 S26·Flip8·Fold8 계열 88모델, 대상모델 限)</div><div>ㆍ자급제폰 2대를 구매해도 <b>1품목</b>만 인정, <b>3대 이상 구매건은 제외</b> · <b>동일 전표</b> 구매건만 인정 (추가 구매 미반영)</div><div style='color:var(--lg-red);font-weight:700'>ㆍ단, 갤럭시패키지(워치·버즈·액세서리·태블릿·프린터·PC·모니터 동시구매) 품목수에는 자급제폰 미포함</div><div style='margin-top:6px;padding:8px 10px;background:var(--lg-red);color:#fff;font-weight:800;border-radius:6px'>묶음판매 등 비정도 판매 절대 금지 — 적발 시 징계 조치</div></div>",
+   "lightCbNote": "<b style='color:var(--ss-blue)'>라이트 모델 추가</b> = 품목당 +3만원 (품목 내 중복적용 불가)<div style='margin-top:12px;padding:14px 16px;border:2px solid var(--lg-red);border-radius:8px;background:#FDEEEE;line-height:1.75;color:var(--ink)'><div style='font-size:16px;font-weight:800;color:var(--lg-red);margin-bottom:4px'>⚠ [신규] 자급제폰 품목수 인정 — 정도판매 必</div><div>ㆍ27.1월부터 <b>자급제폰이 품목수에 추가</b>됩니다 (갤럭시 S26·Flip8·Fold8 계열 97모델, 대상모델 限)</div><div>ㆍ자급제폰 2대를 구매해도 <b>1품목</b>만 인정, <b>3대 이상 구매건은 제외</b> · <b>동일 전표</b> 구매건만 인정 (추가 구매 미반영)</div><div style='color:var(--lg-red);font-weight:700'>ㆍ단, 갤럭시패키지(워치·버즈·액세서리·태블릿·프린터·PC·모니터 동시구매) 품목수에는 자급제폰 미포함</div><div style='margin-top:6px;padding:8px 10px;background:var(--lg-red);color:#fff;font-weight:800;border-radius:6px'>묶음판매 등 비정도 판매 절대 금지 — 적발 시 징계 조치</div></div>",
    "payRule": "bundle2",
-   "endnote": "자급제폰 품목수 인정 (신규) · 묶음판매 등 비정도 판매 적발 시 징계"
+   "endnote": "자급제폰 품목수 인정 (신규) · 묶음판매 등 비정도 판매 적발 시 징계",
+   "name": "삼세페 패키지",
+   "short": "삼세페",
+   "setOnly": {
+    "LS43FM703UKXKR": [
+     "LS43FM703U-2WL"
+    ],
+    "LS32FM700MKXKR": [
+     "LS32FM700M-2ML"
+    ]
+   }
   },
   "model": {
    "period": "1/1 ~ 1/31 (월간)",
