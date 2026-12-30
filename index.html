@@ -205,6 +205,23 @@ td.code{font-variant-numeric:tabular-nums;color:var(--ink-2);letter-spacing:.02e
 .cb-note{margin-top:10px;font-size:13px;color:var(--ink-2);padding-left:14px;position:relative}
 .cb-note::before{content:"ㆍ";position:absolute;left:0;color:var(--lg-red)}
 .cb-note.cb-note-blue::before{color:var(--ss-blue)}
+/* ★261230 구독 변경 안내 표 */
+#view-promo table.wd-tab{width:100%;border-collapse:collapse;text-align:center;font-size:13.5px}
+#view-promo table.wd-tab th,#view-promo table.wd-tab td{border:1px solid var(--line);padding:10px 8px;line-height:1.5;word-break:keep-all}
+#view-promo table.wd-tab thead th{background:var(--ink);color:#fff;font-weight:700;font-size:12.5px}
+#view-promo table.wd-tab thead th small{display:block;font-weight:500;font-size:11px;opacity:.8}
+#view-promo table.wd-tab .g{background:#F1F2F5;font-weight:800;color:var(--ink-2)}
+#view-promo table.wd-tab .n{font-weight:700}
+#view-promo table.wd-tab .on{background:#FDF3F6;color:var(--lg-red);font-weight:800}
+#view-promo table.wd-tab .off{color:var(--ink-3)}
+body.m #view-promo table.wd-tab{font-size:12px}
+body.m #view-promo table.wd-tab th,body.m #view-promo table.wd-tab td{padding:8px 3px}
+@media(max-width:640px){#view-promo table.wd-tab{font-size:12px}#view-promo table.wd-tab th,#view-promo table.wd-tab td{padding:8px 3px}#view-promo table.wd-tab thead th{font-size:11.5px}#view-promo table.wd-tab thead th small{font-size:10px}}
+/* ★261230 스마트PKG 운영 요약 — 적용카드 하단 공란 제거 */
+@media (min-width:761px){
+  body:not(.m) .grid2.ss-sum3{grid-template-columns:1fr 1.15fr 1.25fr}
+  body:not(.m) .grid2.ss-sum3 .ss-kv-bigo{grid-column:1 / -1}
+}
 /* ★260813 최신본 갱신바 (하드차단 대체) */
 .upd-bar{position:fixed;left:0;right:0;bottom:0;z-index:400;display:none;align-items:center;gap:10px;
   padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
@@ -943,7 +960,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261229";
+const APP_VER = "261230";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1132,7 +1149,7 @@ let CUR_MONTH = "";     // 현재 조회 중인 월 "YYYY-MM"
 let BOOTED = false;     // 최초 부트 여부 (게이트는 최초 1회만)
 let META = null;        // meta.json 로딩본 (버전차단·접속비밀번호 등)
 const monthLabel = m => { const [y,mm]=m.split("-"); return `'${y.slice(2)}.${Number(mm)}월`; };
-const isPastMonth = () => MONTHS.length>0 && CUR_MONTH!==MONTHS[0];
+const isPastMonth = () => MONTHS.length>0 && CUR_MONTH<MONTHS[0];
 
 /* ── 경량 접속 비밀번호용 해시 (순수 JS SHA-256, 사내망 HTTP에서도 동작) ── */
 function _utf8(str){ return unescape(encodeURIComponent(str)); }
@@ -1173,6 +1190,7 @@ var DAPUM_DATA = {};
 var SS_DATA = {};
 var LO_DATA = {};
 var GUDOK_DATA = {};
+var WBABY_DATA = {};
 var CUCKOO_DATA = {};
 var SETMAP = {p2c:{}, c2p:{}};
 var GUDOK_CAUT = ["동일품목 모델 <b>2개 구매 시 적용불가</b> (예: TV 2대→1대 적용)","전표당 인수자 <b>2명까지만</b> 인정 (3명부터 지급제외)","판촉별 <b>고객번호 1명만</b> 지급 (동일판촉대 동일고객번호건 제외)","전표내 <b>LG 일시불 1건</b> 판매건 필수 포함 (자재등 제외)"];
@@ -1224,6 +1242,7 @@ async function loadMonthData(mk){
   LO_DATA[mk]     = d.lo || {};
   GUDOK_DATA[mk]  = d.gudok || {};
   CUCKOO_DATA[mk] = d.cuckoo || {};
+  WBABY_DATA[mk]  = d.wbaby || null;   /* ★261230 LG 웰컴베이비 */
   _MONTH_CACHE[mk] = true;
   return true;
 }
@@ -1486,10 +1505,21 @@ function ssGugan(g){
   var bc=g.ben.map(function(b,i){
     return "<td class='"+(jump[i]?'jump':'')+"'>"+(b==null?'-':b)+"</td>";
   }).join("");
+  /* ★261230 전월비 증감 행 — gugan.prev(전월 혜택 배열) 있는 월만 표시 */
+  var dRow="";
+  if(g.prev && g.prev.length===g.ben.length){
+    dRow="<tr><td class='rowh' style='font-weight:800'>전월비(만)</td>"+g.ben.map(function(b,i){
+      var p=g.prev[i]; if(b==null||p==null) return "<td>-</td>";
+      var df=b-p;
+      return df>0 ? "<td style='background:#E8F0FF;color:var(--ss-blue);font-weight:800;white-space:nowrap;padding-left:2px;padding-right:2px;font-size:13px'>↑"+df+"</td>"
+           : df<0 ? "<td style='color:var(--ink-2);white-space:nowrap;padding-left:2px;padding-right:2px;font-size:13px'>↓"+(-df)+"</td>"
+           : "<td style='color:var(--ink-3);white-space:nowrap;padding-left:2px;padding-right:2px;font-size:12px'>동일</td>";
+    }).join("")+"</tr>";
+  }
   return "<div class='dm-gtab-wrap'><table class='dm-gtab'>"+
     "<thead><tr><th class='rowh'>품목수</th>"+qc+"</tr></thead>"+
     "<tbody><tr><td class='rowh'>품목당(만)</td>"+pc+"</tr>"+
-    "<tr class='sum'><td class='rowh'>혜택(만)</td>"+bc+"</tr></tbody></table></div>"+
+    "<tr class='sum'><td class='rowh'>혜택(만)</td>"+bc+"</tr>"+dRow+"</tbody></table></div>"+
     "<div class='dm-gtab-hint'>← 좌우로 밀어서 확인 →</div>";
 }
 function ssDeliverInfo(mk){
@@ -1598,11 +1628,11 @@ function renderSS(kind){
 
   $("#view-promo").innerHTML=
   "<section><div class='sec-h'><span class='no'>01</span><h2>운영 요약</h2><small>"+(isSmart?"삼성 스마트 패키지 「삼.스.패」":"삼성 AI신혼가전 패키지")+"</small></div>"+
-    "<div class='grid2'>"+
+    "<div class='grid2"+(isSmart?" ss-sum3":"")+"'>"+
       "<div class='kv'><div class='k'>적용 기간</div><div class='v'>"+(S.period||'')+"</div>"+(S.endnote?"<div class='sub' style='color:var(--lg-red);font-weight:700'>"+S.endnote+"</div>":"")+"</div>"+
       "<div class='kv'><div class='k'>대상 범위</div><div class='v'>"+scopeV+"</div><div class='sub'>"+(S.headline||'')+"</div></div>"+
       "<div class='kv'><div class='k'>적용 카드 — "+_on.length+"대 카드</div><div class='v'>"+cardV+"</div><div class='sub'>"+_csub+"</div></div>"+
-      "<div class='kv'><div class='k'>비고</div><div class='v ss-bigo'>"+bigoHtml+"</div>"+(S.noteSame?"<div class='sub' style='color:var(--lg-red);font-weight:700'>※ "+S.noteSame+"</div>":"")+"</div>"+
+      "<div class='kv ss-kv-bigo'><div class='k'>비고</div><div class='v ss-bigo'>"+bigoHtml+"</div>"+(S.noteSame?"<div class='sub' style='color:var(--lg-red);font-weight:700'>※ "+S.noteSame+"</div>":"")+"</div>"+
     "</div></section>"+
   "<section><div class='sec-h'><span class='no'>02</span><h2>"+(isSmart?"스마트PKG 품목수별 혜택":"품목별 캐시백")+"</h2></div>"+benefitBox+"</section>"+
   "<section><div class='sec-h'><span class='no'>03</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div>"+
@@ -1851,8 +1881,54 @@ function gudokCbTable(cb){
     "<tr><td class='rowh'>품목당</td>"+cells+"</tr>"+
     "<tr class='sum'><td class='rowh'>C/B 計</td>"+sc+"</tr></tbody></table></div>";
 }
+/* ══════════ ★261230 LG 웰컴베이비 ══════════ */
+function wbAll(mk){
+  var W=WBABY_DATA[mk], o=[]; if(!W) return o;
+  W.groups.forEach(function(g){ g.models.forEach(function(m){
+    [m.model].concat(m.alias||[]).forEach(function(c){ o.push({model:c, item:(m.kind||g.nm), extra:m.amt+"만"+(m.tag?" · "+m.tag:"")}); });
+  }); });
+  return o;
+}
+function renderWbaby(){
+  var W=WBABY_DATA[CUR_MONTH];
+  if(!W){ $("#view-promo").innerHTML="<section><div class='card'>해당 월 웰컴베이비 데이터가 없습니다.</div></section>"; return; }
+  var N=["","①","②","③","④","⑤","⑥","⑦"], tot=0;
+  W.groups.forEach(function(g){tot+=g.models.length;});
+  function chips(ms){ return "<div class='lo-chips'>"+ms.map(function(m){
+    return "<span class='lo-chip'>"+m.model+(m.tag?"<span class='lo-tag'>"+m.tag+"</span>":"")+(m.amt!==3?"<span class='lo-tag amt'>"+m.amt+"만</span>":"")+crossBadges(m.model,'wbaby')+"</span>";
+  }).join("")+"</div>"; }
+  var gh=W.groups.map(function(g){
+    var ks=[], amts=[]; g.models.forEach(function(m){ var k=m.kind||""; if(ks.indexOf(k)<0) ks.push(k); if(amts.indexOf(m.amt)<0) amts.push(m.amt); });
+    amts.sort(function(a,b){return b-a;});
+    return "<div class='lo-item'><div class='lo-item-h'><span class='nm'>"+N[g.no]+" "+g.nm+"</span><span class='lo-cb'>"+amts.join("만 / ")+"만</span></div>"+
+      ks.map(function(k){ return (k?"<div style='font-size:12px;font-weight:700;color:var(--ink-2);margin:8px 0 5px'>"+k+"</div>":"")+chips(g.models.filter(function(m){return (m.kind||"")===k;})); }).join("")+
+      (g.note?"<div class='lo-note'>"+g.note+"</div>":"")+"</div>";
+  }).join("");
+  var tag=function(t,x){return "<span class='tag"+(x?" x":"")+"'>"+t+"</span>";};
+  $("#view-promo").innerHTML=
+  "<section><div class='sec-h'><span class='no'>01</span><h2>운영 요약</h2><small>"+W.name+" · 월 단위</small></div><div class='grid2'>"+
+    "<div class='kv'><div class='k'>행사 기간</div><div class='v'><b style='color:var(--lg-red)'>"+W.period+"</b></div><div class='sub'>행사 종료 후 품목 추가 적용 불가</div></div>"+
+    "<div class='kv'><div class='k'>대상 지점</div><div class='v'>전 지점</div><div class='sub'>별도 행사점 지정 없음</div></div>"+
+    "<div class='kv'><div class='k'>적용 카드 — "+W.cards.length+"대 카드</div><div class='v'>"+W.cards.map(function(t){return tag(t);}).join("")+W.cardOff.map(function(t){return tag(t,1);}).join("")+"</div><div class='sub'>"+W.cardSub+"</div></div>"+
+    "<div class='kv'><div class='k'>품목 조건</div><div class='v' style='font-size:14px'>"+W.cond+"</div><div class='sub' style='color:var(--lg-red)'>"+W.condSub+"</div></div>"+
+  "</div></section>"+
+  "<section><div class='sec-h'><span class='no'>02</span><h2>품목별 혜택</h2><small>2품목 이상 구매 시 품목별 합산 지급 · "+W.groups.length+"품목 "+tot+"모델</small></div><div class='card'>"+gh+
+    W.notes.map(function(e){return "<div class='cb-note'>"+e+"</div>";}).join("")+"</div></section>"+
+  "<section><div class='sec-h'><span class='no'>03</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div><div class='card'><div class='deliver-head' style='font-size:14.5px;font-weight:700;margin-bottom:14px'>"+W.deliverHead+"</div><div class='flow'>"+
+    W.flow.map(function(f){return "<div class='step"+(f[3]?" hot":"")+"'><div class='t'>"+f[0]+"</div><div class='d'>"+f[1]+"<span class='dm'>"+f[2]+"</span></div></div>";}).join("")+"</div><div class='flow-note'>"+W.flowNote+"</div></div></section>"+
+  "<section><div class='sec-h'><span class='no'>04</span><h2>지급 조건 주의사항</h2></div><div class='card'><ol class='caut'>"+W.caut.map(function(c,i){return "<li><span class='num'>"+(i+1)+"</span>"+c+"</li>";}).join("")+"</ol>"+W.payNote.map(function(e){return "<div class='cb-note'>"+e+"</div>";}).join("")+"</div></section>";
+}
 function renderGudok(){
   var mk=CUR_MONTH, D=GUDOK_DATA[mk];
+  /* ★261230 변경 안내 전용 월 — gudok.notice만 있고 items가 없는 경우 */
+  if(D && D.notice && !D.items){
+    var N=D.notice;
+    $("#view-promo").innerHTML="<section><div class='sec-h'><span class='no'>01</span><h2>"+N.title+"</h2>"+(N.small?"<small>"+N.small+"</small>":"")+"</div>"+
+      "<div class='grid2'>"+N.boxes.map(function(b){return "<div class='kv'><div class='k'>"+b[0]+"</div><div class='v'>"+b[1]+"</div>"+(b[2]?"<div class='sub'>"+b[2]+"</div>":"")+"</div>";}).join("")+"</div>"+
+      (N.notes&&N.notes.length?"<div class='card' style='margin-top:12px;font-size:13px;line-height:1.75;color:var(--ink-2)'>"+N.notes.map(function(c){return "<div>ㆍ"+c+"</div>";}).join("")+"</div>":"")+"</section>"+
+      (N.sections||[]).map(function(x,i){return "<section><div class='sec-h'><span class='no'>0"+(i+2)+"</span><h2>"+x.title+"</h2>"+(x.small?"<small>"+x.small+"</small>":"")+"</div><div class='card'>"+x.html+"</div></section>";}).join("");
+    return;
+  }
   if(!D){ $("#view-promo").innerHTML="<section><div class='card'>해당 월 구독FST 데이터가 없습니다.</div></section>"; return; }
   var dCnt=0; D.items['대물'].forEach(function(x){if(x.detail)dCnt+=x.detail.length;});
   D.items['소물'].forEach(function(x){if(x.detail)dCnt+=x.detail.length;});
@@ -2148,7 +2224,7 @@ function renderSSModel(){
     "<div class='ssp-model-hl'>"+M.headline+"</div>"+
     "<div class='grid2'>"+
       "<div class='kv'><div class='k'>적용 기간</div><div class='v'>"+M.period+"</div><div class='sub'>"+(M.scopeLabel||"전 지점")+" · 월간 운영</div></div>"+
-      "<div class='kv'><div class='k'>대상 범위</div><div class='v'>15개 품목군 <span class='hl'>("+M.count+"종)</span></div></div>"+
+      "<div class='kv'><div class='k'>대상 범위</div><div class='v'>"+Object.keys(M.items).length+"개 품목군 <span class='hl'>("+M.count+"종)</span></div></div>"+
       "<div class='kv'><div class='k'>적용 카드 — "+(M.cardTags||[]).length+"대 카드</div><div class='v'>"+cardOn+cardOff+"</div><div class='sub'>"+(M.cardSub||"")+"</div></div>"+
     "</div></section>"+
   (M.payRule==='bundle2' ? "<section><div class='sec-h'><span class='no'>02</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div><div class='card'><div class='deliver-head' style='font-size:14.5px;font-weight:700;margin-bottom:14px'>"+_bi.deliverHead+"</div><div class='flow'>"+_bflow+"</div><div class='flow-note'>"+_bi.flowNote+"</div>"+ssBundleTable(mk)+"</div></section>" : "")+
@@ -2879,6 +2955,7 @@ function go(view, filterCode){
     {let lgN=PROMO_ORDER.filter(p=>PROMOS[p].brand==="lg").length, ssN=PROMO_ORDER.filter(p=>PROMOS[p].brand==="ss").length, ckN=0;
     if(typeof DAPUM_DATA!=="undefined" && DAPUM_DATA[CUR_MONTH] && DAPUM_DATA[CUR_MONTH].items) lgN++;
     if(typeof GUDOK_DATA!=="undefined" && GUDOK_DATA[CUR_MONTH] && GUDOK_DATA[CUR_MONTH].items) lgN++;
+    if(WBABY_DATA[CUR_MONTH]) lgN++;
     if(typeof SS_DATA!=="undefined" && SS_DATA[CUR_MONTH]){
       if(SS_DATA[CUR_MONTH].smart) ssN++;
       if(SS_DATA[CUR_MONTH].honeymoon) ssN++;
@@ -2899,6 +2976,15 @@ function go(view, filterCode){
     $("#btnBack").style.display="";
     $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>LG 월 다품목</span> · 참고`;
     $("#hdMeta").innerHTML=`<span><b>참고</b> 조회형 (운영안 열람)</span>`;
+  } else if(view==="wbaby"){
+    currentPromo="wbaby";
+    renderWbaby();
+    hd.classList.remove("ss"); hd.classList.add("lg");
+    $("#view-home").classList.remove("active");
+    $("#view-promo").classList.add("active");
+    $("#btnBack").style.display="";
+    $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>LG 웰컴베이비</span>`;
+    $("#hdMeta").innerHTML=`<span>${(WBABY_DATA[CUR_MONTH]||{}).meta||""}</span>`;
   } else if(view==="gudok"){
     currentPromo="gudok";
     renderGudok();
@@ -2907,7 +2993,7 @@ function go(view, filterCode){
     $("#view-promo").classList.add("active");
     $("#btnBack").style.display="";
     $("#hdTitle").innerHTML=`${CUR_MONTH?monthLabel(CUR_MONTH):""} <span class='em'>LG 구독FST</span>`;
-    $("#hdMeta").innerHTML=`<span>구독 품목수별 <b>정액 C/B</b></span>`;
+    $("#hdMeta").innerHTML=(GUDOK_DATA[CUR_MONTH]&&GUDOK_DATA[CUR_MONTH].notice&&!GUDOK_DATA[CUR_MONTH].items)?`<span>${GUDOK_DATA[CUR_MONTH].notice.meta||'<b>참고</b> 변경 안내'}</span>`:`<span>구독 품목수별 <b>정액 C/B</b></span>`;
   } else if(view==="ss_smart" || view==="ss_hm"){
     currentPromo=view;
     var kind=(view==="ss_smart")?"smart":"honeymoon";
@@ -3016,8 +3102,15 @@ function renderPromoCards(){
     if(bk==="lg" && DAPUM_DATA[CUR_MONTH] && DAPUM_DATA[CUR_MONTH].items){
       extra=`<div class="pcard" onclick="go('dapum')"><div class="pn">월 다품목</div><div class="pd">2품목↑ 추가 C/B<br>구간ㆍ모델 조회</div><span class="cnt ref">전지점</span></div>`;
     }
+    if(bk==="lg" && typeof GUDOK_DATA!=="undefined" && GUDOK_DATA[CUR_MONTH] && GUDOK_DATA[CUR_MONTH].notice && !GUDOK_DATA[CUR_MONTH].items){
+      var _gn=GUDOK_DATA[CUR_MONTH].notice;
+      extra+=`<div class="pcard" onclick="go('gudok')"><div class="pn">구독FST</div><div class="pd">${_gn.card}</div><span class="cnt">${_gn.badge}</span></div>`;
+    }
     if(bk==="lg" && typeof GUDOK_DATA!=="undefined" && GUDOK_DATA[CUR_MONTH] && GUDOK_DATA[CUR_MONTH].items){
       extra+=`<div class="pcard" onclick="go('gudok')"><div class="pn">구독FST</div><div class="pd">구독 품목수별<br>정액 C/B</div><span class="cnt ref">전지점</span></div>`;
+    }
+    if(bk==="lg" && WBABY_DATA[CUR_MONTH]){
+      extra+=`<div class="pcard" onclick="go('wbaby')"><div class="pn">웰컴베이비</div><div class="pd">${WBABY_DATA[CUR_MONTH].card}</div><span class="cnt ref">전지점</span></div>`;
     }
     if(bk==="ss" && typeof SS_DATA!=="undefined" && SS_DATA[CUR_MONTH]){
       var SD=SS_DATA[CUR_MONTH];
@@ -3186,8 +3279,8 @@ function isCurrentEventStore(code){
 
 /* ══════════════ 모델 교차 인덱스 (판촉 간 중복 판정) ══════════════ */
 var MODEL_INDEX={}, MODEL_INDEX_MONTH=null;
-var PROMO_SHORT={dapum:"다품목", ss_smart:"스마트PKG", ss_hm:"AI신혼", lo_lg:"랜드온리", lo_ss:"랜드온리", gudok:"구독FST", cuckoo:"쿠쿠다품목", cuckoo_addon:"쿠쿠추가판촉", ss_amount:"삼세판금액대", ss_model:"삼세판모델별"};
-var PROMO_BRAND={dapum:"lg", ss_smart:"ss", ss_hm:"ss", lo_lg:"lg", lo_ss:"ss", gudok:"lg", cuckoo:"ck", cuckoo_addon:"ck", ss_amount:"ss", ss_model:"ss"};
+var PROMO_SHORT={dapum:"다품목", ss_smart:"스마트PKG", ss_hm:"AI신혼", lo_lg:"랜드온리", lo_ss:"랜드온리", gudok:"구독FST", wbaby:"웰컴베이비", cuckoo:"쿠쿠다품목", cuckoo_addon:"쿠쿠추가판촉", ss_amount:"삼세판금액대", ss_model:"삼세판모델별"};
+var PROMO_BRAND={dapum:"lg", ss_smart:"ss", ss_hm:"ss", lo_lg:"lg", lo_ss:"ss", gudok:"lg", wbaby:"lg", cuckoo:"ck", cuckoo_addon:"ck", ss_amount:"ss", ss_model:"ss"};
 /* 모델의 메이커 판정 — 걸린 판촉의 브랜드 기준 (해당되는 브랜드 전량 표기) */
 function modelMaker(keys){
   var hasLG=false, hasSS=false, hasCK=false;
@@ -3270,6 +3363,7 @@ function buildModelIndex(){
       });
     });
   }
+  wbAll(mk).forEach(function(x){ add(x.model,"wbaby"); });
   MODEL_INDEX=idx; MODEL_INDEX_MONTH=mk;
   return idx;
 }
@@ -3397,6 +3491,7 @@ function mfSearch(){
       put(x.model,"cuckoo_addon",x.cat,x.cb!=null?ckMoney(x.cb):"");
     });
   }
+  wbAll(mk).forEach(function(x){ put(x.model,"wbaby",x.item,x.extra); });
   var idx=buildModelIndex();
   var rows=[];
   Object.keys(det).forEach(function(m){
@@ -3545,6 +3640,7 @@ function buildModelDetail(){
       put(x.model,"cuckoo_addon",x.cat,x.cb!=null?ckMoney(x.cb):"");
     });
   }
+  wbAll(mk).forEach(function(x){ put(x.model,"wbaby",x.item,x.extra); });
   RECO_CACHE=det; RECO_MONTH=mk;
   return det;
 }
