@@ -6739,5 +6739,4158 @@
   ],
   "payNote": []
  },
- "cuckoo": null
+ "cuckoo": {
+  "brand": "cuckoo",
+  "period": "1/1 ~ 1/31 (더블캐시백 지정주차 별도)",
+  "weeks": [
+   {
+    "label": "1주차",
+    "range": "1/1~1/4"
+   },
+   {
+    "label": "2주차",
+    "range": "1/8~1/11"
+   }
+  ],
+  "written": "26/12/30(수)",
+  "prevMonth": "2026-12",
+  "cond": {
+   "common": [
+    "쿠쿠전자 · 쿠쿠홈시스 품목 교차 적용 가능",
+    "동시구매고객 대상 지급",
+    "<b>일시불 1품목 필수</b> (구독+구독 지급불가 / 일시불+구독 지급)",
+    "인수자 2명 이상 제외",
+    "전표 내 동일품목 2개 이상 → 1품목 집계",
+    "인도기준 익월 반영 (1월 판매 → 1월 인도 → 2월 반영 → 3월 지급) · <b>3월까지 인도</b>, 이후 소급불가"
+   ],
+   "excludeDouble": [
+    "김치냉장고 · 냉동고 · 세탁기 · 냉장고 · 건조기 — 다품목 더블캐시백 제외 (대물 제외)",
+    "더블 미해당기간 전표생성 후 더블기간 재등록 시 — 더블캐시백 제외"
+   ]
+  },
+  "items": {
+   "ilsibul": [
+    {
+     "cat": "정수기",
+     "models": [
+      {
+       "model": "CP-SS100WSV(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULWH(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDSV(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100WS(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100DSL(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GWH(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GPK(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBL(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBR(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EPK(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBK(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPN(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWT(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULW(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDS(D)",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP(D)",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CPWP-C3801W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "(X2)CPWP-C3801W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EGR(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBK(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EPK(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBL(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW(D)",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "비데",
+     "models": [
+      {
+       "model": "CBT-IS1031RW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-IS1031RW(SELF)",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-KS1031W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-KFFS31RW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSB1041W",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041RW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFF1321W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFF1321W(SELF)",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFFS1310W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFFS1310W(SELF)",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW(SELF)",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFF1310W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFF1310W(SELF)",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "제습기",
+     "models": [
+      {
+       "model": "DH-X22721EB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-Y18521NG",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "무선청소기",
+     "models": [
+      {
+       "model": "CVC-G810NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-L1610NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-AEM1410NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-DEM2510NW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-JE10NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-EH20NG",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "로봇청소기",
+     "models": [
+      {
+       "model": "CRVC-BAC0510NW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-BAC1010TNW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-CFFAC1610W",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "공기청정기",
+     "models": [
+      {
+       "model": "AC-12R20FNW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-28AH10FNW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "헤어스타일러",
+     "models": [
+      {
+       "model": "CBI-ACLTS10LW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBD-GS10LW",
+       "cb": 40000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBI-BCS10LW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "헤어드라이어",
+     "models": [
+      {
+       "model": "CBD-AHDB20LW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBD-C10LL",
+       "cb": 40000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBD-BF10LW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "욕실환풍기",
+     "models": [
+      {
+       "model": "CVT-AHL10W",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "카본매트",
+     "models": [
+      {
+       "model": "CHM-BCFF11S",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CHM-BCFF11Q",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CHM-DCFF11S",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CHM-DCFF11Q",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "카본히터",
+     "models": [
+      {
+       "model": "CHT-AEC1000SNGH",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CHT-BEHFF600NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "안마의자",
+     "models": [
+      {
+       "model": "CMS-J310GR",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "매트리스",
+     "models": [
+      {
+       "model": "CRM-C01SEMSS",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPGSS",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "커피머신",
+     "models": [
+      {
+       "model": "CCM-CAESW2010LB",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "세탁기",
+     "models": [
+      {
+       "model": "CWM-ATFF1210B",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CWM-ETFF1610B",
+       "cb": 40000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "전동칫솔",
+     "models": [
+      {
+       "model": "CET-AS4810WH",
+       "cb": 15000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "구강세정기",
+     "models": [
+      {
+       "model": "CWF-A220W",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "안마기기",
+     "models": [
+      {
+       "model": "CPM-ANST10WB",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CPM-BC10WB",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "밥솥",
+     "models": [
+      {
+       "model": "CRP-NHTR0610FGW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-QHLRFF0610FW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-OHFFLR0610FGW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-OHTR0610FGW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-PHFFTR0610FGW",
+       "cb": 15000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-LHTR1010FGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-LHTR0610FGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-KHTS1060FLB",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-FHTS1010FB",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-FHTS0610FB",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "인덕션레인지",
+     "models": [
+      {
+       "model": "CIR-HS302FB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-GSFF301FW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-HP301FB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-HP302FB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-GP301FTI",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-GP301FAW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-GP301FAP",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-GP301FHS",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP340FW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP340FM",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP340FGP",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP340FAW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP301FGP",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-EP301FM",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-CLT301FG",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-F302FB",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-FL301FB",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIHR-HLT313HFS",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-JS301FW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-KS301FB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CIR-KS302FB",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "가스레인지",
+     "models": [
+      {
+       "model": "CGC-BFF201SGWN",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CGC-BFF201SDSN",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CGC-CFF301SDSN",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "식기세척기",
+     "models": [
+      {
+       "model": "CDW-BSGL14BWE",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BGIE",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BWE",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BGIE",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-CS0620TWE",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-CS0620TGWE",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-CSFF1410BW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-CS0620TGPE",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-DGL06TGIE",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-CS0610TGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "김치냉장고",
+     "models": [
+      {
+       "model": "CKR-DFFD1830MGW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CKR-BFFD1230GEG",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CKR-CFFL630NW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "냉동고",
+     "models": [
+      {
+       "model": "CFZ-CF2310MS",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "냉장고",
+     "models": [
+      {
+       "model": "CRG-CR4810MS",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRG-CR4830MEW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRG-BT5630MEW",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRG-AT5110MS",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRG-ET3110MEW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "복합오븐",
+     "models": [
+      {
+       "model": "CMW-CO3010DW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMW-KO2510EW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "음식물처리기",
+     "models": [
+      {
+       "model": "CFD-FFF301DCGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-EFF301DCGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-EFF201DCNW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-ECT202DCGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "가습기",
+     "models": [
+      {
+       "model": "CH-G0320FW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CH-HSFF701FW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CH-MSFF301FW",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "블랜더",
+     "models": [
+      {
+       "model": "CFM-G211CW",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFM-E201XB",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFM-P250G",
+       "cb": 5000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "에어프라이어",
+     "models": [
+      {
+       "model": "CAFO-C1810ENG",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CAF-Q0710EW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CAF-E0810TW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CAF-D0710TB",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CAF-K0610EW",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    }
+   ],
+   "gudok": [
+    {
+     "cat": "정수기",
+     "models": [
+      {
+       "model": "CP-AHS100HEW-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-SS100-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-SS100-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-SS100-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-SS100-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWT-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWT-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWT-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWT-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPN-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPN-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPN-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPN-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100S-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100S-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100S-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100S-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GWH-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GWH-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GWH-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GWH-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GPK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GPK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GPK-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100GPK-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100-3Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100-5Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-F603HW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-F603SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WR602HW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WRP602SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601HW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601HW-4Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601HW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601SW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601SW-4Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-WS601SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601HW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601HW-4Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601HW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601SW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601SW-4Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-W601SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EWH-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBR-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBR-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100EBE-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEW-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100HEB-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEW-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100HEB-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GW-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100GP-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWH-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GWH-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPK-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100GPK-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EWH-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100EBE-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS821SW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS821SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS821SW-6Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULWH-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULWH-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULWH-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULWH-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDSV-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDSV-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDSVS-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AAS100ULDSV-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS801SW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS801SW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AJS801SW-6Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-7Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-6Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-6Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-7Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-7Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-5Y-4V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-6Y-4V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-7Y-4V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-5Y-12V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-6Y-12V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101HEW-7Y-12V",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-6Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-7Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-6Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AR011W-7Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-3Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AMS100-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-3Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABS100-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-3Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-ABSC100-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-TS100-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-3Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS100-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-3Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHSC100-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-3Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AQS100-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101-3Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CP-AHS101-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "전기레인지",
+     "models": [
+      {
+       "model": "CIR-EP301FW-5Y-36V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "음식물처리기",
+     "models": [
+      {
+       "model": "CFD-C151MODG-4Y-8V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MONW-3Y-8V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MONW-4Y-8V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MONW-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MONW-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MODG-3Y-8V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MODG-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-C151MODG-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNG-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNG-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNG-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNW-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNW-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-D301DCNW-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-3Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-4Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-5Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-3Y-6V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-4Y-6V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF301DCGW-5Y-6V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-3Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-4Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-5Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-3Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-4Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGW-5Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-3Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-4Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-5Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-3Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-4Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CFD-FFF201DCGG-5Y-4V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "제습기",
+     "models": [
+      {
+       "model": "DH-WF21561EB-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-WF21561EB-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-WF21561EB-6Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-WF21561EB-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-WF21561EB-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "DH-WF21561EB-6Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "공기청정기",
+     "models": [
+      {
+       "model": "AC-28AH10FNW-5Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-28AH10FNW-6Y-4V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-28AH10FNW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-28AH10FNW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-6Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23AH10FNW-6Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-14L10FEW-3Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-14L10FEW-5Y-4V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-14L10FEW-3Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-14L10FEW-5Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-5Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-3Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-4Y-4V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-3Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-4Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-23W20FWS-5Y-12V.CDOK",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-3Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-4Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "AC-35U20FWGE-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "비데",
+     "models": [
+      {
+       "model": "CBT-PFF31RW-4Y-6V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW-5Y-6V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW-3Y-6V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW-3Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW-4Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-PFF31RW-5Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSB1041W-4Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSB1041W-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSB1041W-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSB1041W-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-3Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-4Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-QSF1041W-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFFS1310W-3Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFFS1310W-4Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-RFFS1310W-5Y-12V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-KFFS31RW-4Y-6V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CBT-KFFS31RW-5Y-6V.CDOK",
+       "cb": 10000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "안마의자",
+     "models": [
+      {
+       "model": "CMS-J310GR-5Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-J310GR-6Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-J410WB-5Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-J410WB-6Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-J410BK-5Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-J410BK-6Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-E410CP-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-E410CP-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-E410CP-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-G210NW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-G210NW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-H410WW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-H410WW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-F410CB-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CMS-F410CB-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "밥솥",
+     "models": [
+      {
+       "model": "CRP-NHTR0610FGW-3Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR0610FGW-4Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR0610FGW-5Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR0610FGW-6Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR1010FGW-3Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR1010FGW-4Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR1010FGW-5Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRP-NHTR1010FGW-6Y-12V.CD",
+       "cb": 20000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "무선청소기",
+     "models": [
+      {
+       "model": "CVC-DEM2510NW-3Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-DEM2510NW-4Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-DEM2510NW-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CVC-DEM2510NW-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "로봇청소기",
+     "models": [
+      {
+       "model": "CRVC-BAC1010TNW-4Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-BAC1010TNW-3Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-BAC1010TNW-5Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-BAC1010TNW-6Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-CAC1620W-3Y-12V.CD",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-CAC1620W-4Y-12V.CD",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-CAC1620W-5Y-12V.CD",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRVC-CAC1620W-6Y-12V.CD",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "김치냉장고",
+     "models": [
+      {
+       "model": "CKR-DNLD1820MGW-3Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CKR-DNLD1820MGW-4Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CKR-DNLD1820MGW-5Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CKR-DNLD1820MGW-6Y-12V.CD",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "식기세척기",
+     "models": [
+      {
+       "model": "CDW-BSGL14BGI-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BGI-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BGI-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BGI-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BWE-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BWE-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BWE-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BWE-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BDGE-3Y-12V.CDO",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BDGE-4Y-12V.CDO",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BDGE-5Y-12V.CDO",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BS1410BDGE-6Y-12V.CDO",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BW-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BW-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSGL14BW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BW-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BW-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BW-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BW-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BDG-3Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BDG-4Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BDG-5Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CDW-BSST14BDG-6Y-12V.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "스킨케어디바이스",
+     "models": [
+      {
+       "model": "CSD-AHA110LW-3Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CSD-AHA110LW-5Y.CDOK",
+       "cb": 50000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "매트리스",
+     "models": [
+      {
+       "model": "CRM-A10LK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10LK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10K-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10K-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10Q-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10Q-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10SS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-A10SS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMLK-5Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMLK-6Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMK-5Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMK-6Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMQ-5Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMQ-6Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMSS-5Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-B01HEMSS-6Y-6V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEHSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-C01SEMSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEHSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-D01HEMSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-E01HEMSSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSLK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSLK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSK-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSK-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSQ-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSQ-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSSS-5Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-F01HPSSS-6Y-4V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHK-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHK-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHK-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHQ-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHQ-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHQ-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHSS-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHSS-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHSS-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHS-5Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHS-6Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRM-J01STMHS-7Y-12V.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    },
+    {
+     "cat": "프레임",
+     "models": [
+      {
+       "model": "CRF-A10GLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-A10GLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-A10GQK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-A10GQK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-A10GSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-A10GSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBQ-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBQ-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-C01TMPBSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBQ-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBQ-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-D01TMPBSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBQ-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBQ-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-F02TMPBSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10ILK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10ILK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10IQK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10IQK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10ISS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10ISS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GQK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GQK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B10GSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBLK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBLK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBQK-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBQK-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBSS-5Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      },
+      {
+       "model": "CRF-B01FLBBSS-6Y.CDOK",
+       "cb": 30000,
+       "disc": false,
+       "discNote": null
+      }
+     ]
+    }
+   ]
+  },
+  "addon": [],
+  "monthdiff": {
+   "ilsibul": {
+    "욕실환풍기": {
+     "added": [
+      "CVT-AHL10W"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "카본히터": {
+     "added": [],
+     "removed": [],
+     "changed": [
+      [
+       "CHT-AEC1000SNGH",
+       10000,
+       20000
+      ]
+     ]
+    },
+    "냉장고": {
+     "added": [
+      "CRG-CR4830MEW"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "가습기": {
+     "added": [],
+     "removed": [],
+     "changed": [
+      [
+       "CH-G0320FW",
+       10000,
+       20000
+      ],
+      [
+       "CH-HSFF701FW",
+       20000,
+       50000
+      ],
+      [
+       "CH-MSFF301FW",
+       20000,
+       50000
+      ]
+     ]
+    }
+   },
+   "gudok": {
+    "정수기": {
+     "added": [
+      "CP-AMS100",
+      "CP-ABS100",
+      "CP-ABSC100",
+      "CP-TS100",
+      "CP-AHS100",
+      "CP-AHSC100",
+      "CP-AQS100",
+      "CP-AHS101"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "로봇청소기": {
+     "added": [
+      "CRVC-CAC1620W"
+     ],
+     "removed": [],
+     "changed": []
+    },
+    "김치냉장고": {
+     "added": [
+      "CKR-DNLD1820MGW"
+     ],
+     "removed": [],
+     "changed": []
+    }
+   }
+  },
+  "caut": [
+   "행사기간 內 판매 및 인도조건 內 배송 완료건 한정 지급",
+   "동일품목 <b>3대 이상</b> 구매건 제외",
+   "<b>인수자 2명 이상</b> 제외",
+   "구독 판매건 <b>출하가</b> 적용 (전자랜드 전산 기준)",
+   "일시불 품목 <b>1개 이상</b> 구매 시 적용 가능 (브랜드 상관無)",
+   "판매월 포함 <b>3개월 이내</b> 인도건 한정 (이후 소급不)"
+  ],
+  "cardTags": [
+   "삼성",
+   "롯데",
+   "NH농협",
+   "신한",
+   "우리"
+  ],
+  "cardOff": [
+   "국민",
+   "현대",
+   "BC계열"
+  ],
+  "cardSub": "※ 27.1월 전 판촉 <b>5대 카드</b> 공통 적용 (하나 제외)",
+  "changeNotes": [
+   "<b>캐시백 인상 4모델</b> : 가습기 CH-HSFF701FW·CH-MSFF301FW <b>2만→5만</b>, CH-G0320FW <b>1만→2만</b> / 카본히터 CHT-AEC1000SNGH <b>1만→2만</b>",
+   "<b>일시불 154→156모델</b> : 욕실환풍기 CVT-AHL10W(5만) · 냉장고 CRG-CR4830MEW(5만) 추가",
+   "<b>구독 451→475모델</b> : 정수기 3년 약정 8종 · 로봇청소기 CRVC-CAC1620W · 김치냉장고 CKR-DNLD1820MGW 옵션 추가"
+  ]
+ }
 }

@@ -960,7 +960,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261230";
+const APP_VER = "261231";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -2068,7 +2068,7 @@ function renderCuckoo(){
   var excludeHtml=(D.cond.excludeDouble||[]).map(function(c){return "<li>"+c+"</li>";}).join("");
   var weeksHtml=(D.weeks||[]).map(function(w){return "<span class='wk'>"+w.label+" ("+w.range+")</span>"+(w.extend?"<span class='wk-ext'>"+w.extend+"</span>":"");}).join("");
   var hasDbl=!!(D.weeks&&D.weeks.length);
-  var cautHtml=CUCKOO_CAUT.map(function(c,i){return "<li><span class='num'>"+(i+1)+"</span>"+c+"</li>";}).join("");
+  var cautHtml=(D.caut||CUCKOO_CAUT).map(function(c,i){return "<li><span class='num'>"+(i+1)+"</span>"+c+"</li>";}).join("");
   /* ★260904 적용카드 데이터기반화 */
   var _ckOn=D.cardTags||['삼성','롯데','신한','NH농협','우리'];
   var _ckOff=D.cardOff||['국민','현대','BC계열'];
@@ -2078,11 +2078,12 @@ function renderCuckoo(){
 
   $("#view-promo").innerHTML=
   "<section><div class='sec-h'><span class='no'>01</span><h2>운영 요약</h2><small>작성 "+D.written+"</small></div>"+
-    "<div class='grid2'>"+
+    "<div class='grid2"+(D.changeNotes?" ss-sum3":"")+"'>"+
       "<div class='kv'><div class='k'>적용 기간</div><div class='v'>"+D.period+"</div></div>"+
       "<div class='kv'><div class='k'>대상 범위</div><div class='v'>일시불 "+ilCnt+"품목 · 구독 "+gdCnt+"품목 <span class='hl'>(일시불 "+ilMdl+" · 구독 "+gdMdl+" 모델)</span></div><div class='sub'>모델별 정액 캐시백</div>"+(D.scopeNote?"<div class='sub' style='color:var(--lg-red);font-weight:700'>"+D.scopeNote+"</div>":"")+"</div>"+
       "<div class='kv'><div class='k'>적용 카드 — "+_ckOn.length+"대 카드</div><div class='v'>"+_ckCardV+"</div><div class='sub'>"+_ckSub+"</div></div>"+
-      "<div class='kv'><div class='k'>공통 조건</div><div class='v' style='font-size:13px;font-weight:500'><ul class='ss-lt-notes' style='padding-left:16px;margin:0'>"+commonHtml+"</ul></div></div>"+
+      (D.changeNotes?"<div class='kv ss-kv-bigo'><div class='k' style='color:var(--lg-red)'>"+monthLabel(CUR_MONTH)+" 변경 — 전월비</div><div class='v' style='font-size:13px;font-weight:500'><ul class='ss-lt-notes' style='padding-left:16px;margin:0'>"+D.changeNotes.map(function(c){return "<li>"+c+"</li>";}).join("")+"</ul></div></div>":"")+
+      "<div class='kv"+(D.changeNotes?" ss-kv-bigo":"")+"'><div class='k'>공통 조건</div><div class='v' style='font-size:13px;font-weight:500'><ul class='ss-lt-notes' style='padding-left:16px;margin:0'>"+commonHtml+"</ul></div></div>"+
     "</div></section>"+
   (hasDbl ? "<section><div class='sec-h'><span class='no'>02</span><h2>다품목더블 — 지정 주차 2배 적용</h2></div>"+
     "<div class='ck-dbl-box'><div class='t'>⚠ 아래 주차 진행 건은 캐시백 금액이 2배 적용됩니다</div>"+
@@ -2156,6 +2157,7 @@ function ckRenderModel(){
     var lines=[];
     if(mdiff.added && mdiff.added.length) lines.push("<div class='dm-diff-line madd'><b>참고</b> "+prevLabel+" 대비 <b>"+mdiff.added.length+"개 모델 추가</b> : "+mdiff.added.join(', ')+"</div>");
     if(mdiff.removed && mdiff.removed.length) lines.push("<div class='dm-diff-line mrm'><b>참고</b> "+prevLabel+" 대비 <b>"+mdiff.removed.length+"개 모델 제외</b> : "+mdiff.removed.join(', ')+"</div>");
+    if(mdiff.changed && mdiff.changed.length) lines.push("<div class='dm-diff-line madd'><b>참고</b> "+prevLabel+" 대비 <b>"+mdiff.changed.length+"개 모델 금액 변경</b> : "+mdiff.changed.map(function(x){return x[0]+" "+ckMoney(x[1])+"→<b>"+ckMoney(x[2])+"</b>";}).join(', ')+"</div>");
     diffHtml = "<div class='dm-diff-box'>"+lines.join("")+"</div>";
   }
   p.innerHTML="<div class='dm-mh'><span class='t'>"+c.cat+"</span><span class='badge'>"+c.models.length+"개 모델</span></div>"+
