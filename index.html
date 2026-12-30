@@ -686,6 +686,10 @@ body.m table.dm-tbl .td-item,body.m table.dm-tbl .th-item{width:74px;font-size:1
 .lo-item{padding:12px 0;border-bottom:1px dashed var(--line)}
 .lo-item:last-child{border-bottom:none}
 .lo-item-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lo-item-h.wb-h .nm{flex:0 0 auto}
+.lo-item-h .wb-warn{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.5;color:#B4232A;background:#FDECEC;border:1px solid #F3B9BD;border-radius:8px;padding:5px 10px}
+.lo-item-h .wb-warn b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:640px){.lo-item-h.wb-h{flex-wrap:wrap}.lo-item-h.wb-h .nm{flex:1 1 0}.lo-item-h .wb-warn{order:3;flex:1 0 100%}}
 .lo-item-h .nm{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lo-item-h .lo-cb{flex:0 0 auto;min-width:64px;text-align:center;font-size:12.5px;font-weight:800;color:var(--ink);background:#FCEB7A;border:1px solid #E8D24A;border-radius:8px;padding:2px 9px;white-space:nowrap}
 .lo-storeline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -960,7 +964,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261231";
+const APP_VER = "261232";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1900,7 +1904,7 @@ function renderWbaby(){
   var gh=W.groups.map(function(g){
     var ks=[], amts=[]; g.models.forEach(function(m){ var k=m.kind||""; if(ks.indexOf(k)<0) ks.push(k); if(amts.indexOf(m.amt)<0) amts.push(m.amt); });
     amts.sort(function(a,b){return b-a;});
-    return "<div class='lo-item'><div class='lo-item-h'><span class='nm'>"+N[g.no]+" "+g.nm+"</span><span class='lo-cb'>"+amts.join("만 / ")+"만</span></div>"+
+    return "<div class='lo-item'><div class='lo-item-h"+(g.warn?" wb-h":"")+"'><span class='nm'>"+N[g.no]+" "+g.nm+"</span>"+(g.warn?"<span class='wb-warn'>"+g.warn+"</span>":"")+"<span class='lo-cb'>"+amts.join("만 / ")+"만</span></div>"+
       ks.map(function(k){ return (k?"<div style='font-size:12px;font-weight:700;color:var(--ink-2);margin:8px 0 5px'>"+k+"</div>":"")+chips(g.models.filter(function(m){return (m.kind||"")===k;})); }).join("")+
       (g.note?"<div class='lo-note'>"+g.note+"</div>":"")+"</div>";
   }).join("");
