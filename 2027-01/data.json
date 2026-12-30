@@ -5687,7 +5687,7 @@
     }
    },
    "prevMonth": "2026-12",
-   "lightCbNote": "<b style='color:var(--ss-blue)'>라이트 모델 추가</b> = 품목당 +3만원 (품목 내 중복적용 불가)<div style='margin-top:12px;padding:14px 16px;border:2px solid var(--lg-red);border-radius:8px;background:#FDEEEE;line-height:1.75;color:var(--ink)'><div style='font-size:16px;font-weight:800;color:var(--lg-red);margin-bottom:4px'>⚠ [신규] 자급제폰 품목수 인정 — 정도판매 必</div><div>ㆍ27.1월부터 <b>자급제폰이 품목수에 추가</b>됩니다 (갤럭시 S26·Flip8·Fold8 계열 88모델, 대상모델 限)</div><div>ㆍ자급제폰 2대를 구매해도 <b>1품목</b>만 인정, <b>3대 이상 구매건은 제외</b> · <b>동일 전표</b> 구매건만 인정 (추가 구매 미반영)</div><div style='margin-top:6px;padding:8px 10px;background:var(--lg-red);color:#fff;font-weight:800;border-radius:6px'>묶음판매 등 비정도 판매 절대 금지 — 적발 시 징계 조치</div></div>",
+   "lightCbNote": "<b style='color:var(--ss-blue)'>라이트 모델 추가</b> = 품목당 +3만원 (품목 내 중복적용 불가)<div style='margin-top:12px;padding:14px 16px;border:2px solid var(--lg-red);border-radius:8px;background:#FDEEEE;line-height:1.75;color:var(--ink)'><div style='font-size:16px;font-weight:800;color:var(--lg-red);margin-bottom:4px'>⚠ [신규] 자급제폰 품목수 인정 — 정도판매 必</div><div>ㆍ27.1월부터 <b>자급제폰이 품목수에 추가</b>됩니다 (갤럭시 S26·Flip8·Fold8 계열 88모델, 대상모델 限)</div><div>ㆍ자급제폰 2대를 구매해도 <b>1품목</b>만 인정, <b>3대 이상 구매건은 제외</b> · <b>동일 전표</b> 구매건만 인정 (추가 구매 미반영)</div><div style='color:var(--lg-red);font-weight:700'>ㆍ단, 갤럭시패키지(워치·버즈·액세서리·태블릿·프린터·PC·모니터 동시구매) 품목수에는 자급제폰 미포함</div><div style='margin-top:6px;padding:8px 10px;background:var(--lg-red);color:#fff;font-weight:800;border-radius:6px'>묶음판매 등 비정도 판매 절대 금지 — 적발 시 징계 조치</div></div>",
    "payRule": "bundle2",
    "endnote": "자급제폰 품목수 인정 (신규) · 묶음판매 등 비정도 판매 적발 시 징계"
   },
