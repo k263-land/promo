@@ -964,7 +964,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261232";
+const APP_VER = "261233";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -3498,13 +3498,29 @@ function mfSearch(){
     });
   }
   wbAll(mk).forEach(function(x){ put(x.model,"wbaby",x.item,x.extra); });
+  /* ★261233 구성품만 대상으로 등록된 SET모델도 검색 (예: FH25EAX = FH25EA + 미니워시). 27.1월부터 */
+  var viaSet={};
+  if(mk>="2027-01" && SETMAP){
+    var addQ=[];
+    [SETMAP.p2c||{}, SETMAP.x||{}].forEach(function(mp){
+      Object.keys(mp).forEach(function(pp){
+        var p=normModel(pp); if(p.indexOf(q)<0) return;
+        mp[pp].forEach(function(cc){
+          var c=normModel(cc), dc=det[c]; if(!dc || c===p) return;
+          Object.keys(dc).forEach(function(k){ addQ.push([p,k,dc[k].item,(dc[k].extra?dc[k].extra+" · ":"")+"구성품 "+c+" 기준"]); });
+        });
+      });
+    });
+    addQ.forEach(function(a){ if(!det[a[0]]) viaSet[a[0]]=1; });
+    addQ.forEach(function(a){ put(a[0],a[1],a[2],a[3]); });
+  }
   var idx=buildModelIndex();
   var rows=[];
   Object.keys(det).forEach(function(m){
     // SET구성 연계 포함: 완전일치 인덱스 + SET 부모/자식/형제 모델의 판촉키 합집합
     var keySet={};
     (idx[m]||[]).forEach(function(k){ keySet[k]=1; });
-    if(typeof setRelatedModels==="function"){
+    if(typeof setRelatedModels==="function" && !viaSet[m]){
       setRelatedModels(m).forEach(function(rm){
         (idx[rm]||[]).forEach(function(k){ keySet[k]=1; });
       });
