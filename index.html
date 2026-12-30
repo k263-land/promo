@@ -964,7 +964,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261235";
+const APP_VER = "261237";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1493,6 +1493,8 @@ var ssTab="smart";   /* ★260805 스마트PKG / light 탭 */
 /* ── 삼.세.판(삼성) 뷰 상태 — 260903 신설 ── */
 var sspItem=null, sspSort={key:"model",dir:1}, sspQuery="";  /* ★260905 모델별(ss_model) 전용 상태로 축소 — amount는 제네릭 renderPromo 재사용 */
 
+/* ★삼성 다품목 판촉명 — 27.1월부터 data(ss.smart.name/short)로 지정, 없는 월은 기존 "스마트 패키지" */
+function ssNm(kind){ var D=SS_DATA[CUR_MONTH], S=D&&D.smart; return {full:(S&&S.name)||"스마트 패키지", short:(S&&S.short)||"스마트PKG", sub:(S&&S.name)?"":" 「삼.스.패」"}[kind]; }
 function ssGugan(g){
   var qc=g.qty.map(function(q){return "<th>"+q+"</th>";}).join("");
   var per=g.qty.map(function(q,i){
@@ -1547,13 +1549,14 @@ function ssYMl(mk,k){ var x=ssYM(mk,k); return x.yr+"."+x.mo+"월"; }
 function ssBundleInfo(mk){
   var m=parseInt(mk.split('-')[1],10);
   var mo=function(k){ return ssYM(mk,k).mo+"월"; };
+  var _br=(mk>="2027-01")?["① ","<br>② "]:["①"," ②"];   /* 27.1월부터 ②를 아랫줄로 */
   var deliverHead="<span style='color:var(--lg-red)'>"+_Y(mk)+"."+m+"월</span> 판매건은 <b>"+ssYMl(mk,3)+"까지</b> 인도 완료 必 — 판매월 기준 <b>2회 묶음 지급</b> (판매월 포함 4개월 이내 인도건 인정)";
   var flow=[
     ["판매",_Y(mk)+"."+m+"월","행사기간 내",1],
     ["인도 ①",ssYMl(mk,0).replace("월","")+"~"+mo(1),"1차 · 당월~M+1 인도분",1],
     ["인도 ②",ssYMl(mk,2).replace("월","")+"~"+ssYMl(mk,3),"2차 · M+2~M+3 인도분",1],
-    ["반영","①"+ssYMl(mk,2)+" ②"+ssYMl(mk,4),"묶음별 C/B 반영",0],
-    ["지급","①"+mo(2)+"末~"+mo(3)+"初 ②"+mo(4)+"末~"+mo(5)+"初","카드사별 상이",0]
+    ["반영",_br[0]+ssYMl(mk,2)+_br[1]+ssYMl(mk,4),"묶음별 C/B 반영",0],
+    ["지급",_br[0]+mo(2)+"末~"+mo(3)+"初"+_br[1]+mo(4)+"末~"+mo(5)+"初","카드사별 상이",0]
   ];
   return {deliverHead:deliverHead, flow:flow, flowNote:"<b>"+ssYMl(mk,4)+" 이후 인도건은 지급 불가</b> ("+ssYMl(mk,3)+"까지 인도 완료 必)"};
 }
@@ -1605,7 +1608,7 @@ function renderSS(kind){
   var total=smMdl+ltMdl;
   var itemCnt=smCnt;
   var scopeV=hasLight
-    ? "스마트PKG "+smCnt+"품목ㆍ라이트 "+ltCnt+"품목 <span class='hl'>("+total.toLocaleString()+" 모델)</span>"
+    ? ssNm("short")+" "+smCnt+"품목ㆍ라이트 "+ltCnt+"품목 <span class='hl'>("+total.toLocaleString()+" 모델)</span>"
     : itemCnt+" 품목 <span class='hl'>("+total.toLocaleString()+" 모델)</span>";
 
   var cautHtml=(S.cautions||[]).map(function(c,i){return "<li><span class='num'>"+(i+1)+"</span>"+c+"</li>";}).join("");
@@ -1631,21 +1634,21 @@ function renderSS(kind){
   var bigoHtml = Array.isArray(bigo) ? bigo.join("<br>") : String(bigo).split(" · ").join("<br>");
 
   $("#view-promo").innerHTML=
-  "<section><div class='sec-h'><span class='no'>01</span><h2>운영 요약</h2><small>"+(isSmart?"삼성 스마트 패키지 「삼.스.패」":"삼성 AI신혼가전 패키지")+"</small></div>"+
+  "<section><div class='sec-h'><span class='no'>01</span><h2>운영 요약</h2><small>"+(isSmart?"삼성 "+ssNm("full")+ssNm("sub"):"삼성 AI신혼가전 패키지")+"</small></div>"+
     "<div class='grid2"+(isSmart?" ss-sum3":"")+"'>"+
       "<div class='kv'><div class='k'>적용 기간</div><div class='v'>"+(S.period||'')+"</div>"+(S.endnote?"<div class='sub' style='color:var(--lg-red);font-weight:700'>"+S.endnote+"</div>":"")+"</div>"+
       "<div class='kv'><div class='k'>대상 범위</div><div class='v'>"+scopeV+"</div><div class='sub'>"+(S.headline||'')+"</div></div>"+
       "<div class='kv'><div class='k'>적용 카드 — "+_on.length+"대 카드</div><div class='v'>"+cardV+"</div><div class='sub'>"+_csub+"</div></div>"+
       "<div class='kv ss-kv-bigo'><div class='k'>비고</div><div class='v ss-bigo'>"+bigoHtml+"</div>"+(S.noteSame?"<div class='sub' style='color:var(--lg-red);font-weight:700'>※ "+S.noteSame+"</div>":"")+"</div>"+
     "</div></section>"+
-  "<section><div class='sec-h'><span class='no'>02</span><h2>"+(isSmart?"스마트PKG 품목수별 혜택":"품목별 캐시백")+"</h2></div>"+benefitBox+"</section>"+
+  "<section><div class='sec-h'><span class='no'>02</span><h2>"+(isSmart?ssNm("short")+" 품목수별 혜택":"품목별 캐시백")+"</h2></div>"+benefitBox+"</section>"+
   "<section><div class='sec-h'><span class='no'>03</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div>"+
     "<div class='card'><div class='deliver-head' style='font-size:14.5px;font-weight:700;margin-bottom:14px'>"+DI.deliverHead+"</div><div class='flow'>"+flowHtml+"</div>"+(schedNote?"<div class='flow-note'>"+schedNote+"</div>":"")+(isSmart&&S.payRule==='bundle2'?"<div class='flow-note'>"+DI.flowNote+"</div>"+ssBundleTable(mk):"")+"</div></section>"+
   "<section><div class='sec-h'><span class='no'>04</span><h2>지급 조건 주의사항</h2></div><div class='card'><ol class='caut'>"+cautHtml+"</ol></div></section>"+
   "<section><div class='sec-h'><span class='no'>05</span><h2>대상 품목 · 모델 조회</h2><small>"+(hasLight?"탭 → 품목 선택 시 모델 리스트 표시":"품목 선택 시 모델 리스트 표시")+"</small></div>"+
     (isSmart && S.modelCaution ? "<div class='card ss-mcaut'><b>모델 조건 주의</b> "+String(S.modelCaution).split(" — ").join("<br>— ")+"</div>" : "")+
     (hasLight ? "<div class='dm-tabs'>"+
-        "<button type='button' class='dm-tab "+(ssTab==='smart'?'on':'')+"' data-sstab='smart'>스마트PKG <span class='c'>"+Object.keys(S.items).length+"</span></button>"+
+        "<button type='button' class='dm-tab "+(ssTab==='smart'?'on':'')+"' data-sstab='smart'>"+ssNm("short")+" <span class='c'>"+Object.keys(S.items).length+"</span></button>"+
         /* ★260811 라이트 탭 명칭 — light.tabLabel 지정 시 그대로 사용(개수 뱃지는 라벨에 포함되므로 생략) */
         "<button type='button' class='dm-tab "+(ssTab==='light'?'on':'')+"' data-sstab='light'>"+
           (S.light.tabLabel ? S.light.tabLabel : "라이트 <span class='c'>"+Object.keys(S.light.items).length+"</span>")+
@@ -2590,6 +2593,7 @@ async function loadMonth(month, isFirst){
   }
 
   CUR_MONTH = month;
+  try{ PROMO_SHORT.ss_smart = ssNm("short"); }catch(e){}
   try{ document.title = "삼성ㆍLG 판촉 종합 가이드"; }catch(e){}
   buildIndexes();
 
@@ -3009,7 +3013,7 @@ function go(view, filterCode){
     $("#view-home").classList.remove("active");
     $("#view-promo").classList.add("active");
     $("#btnBack").style.display="";
-    $("#hdTitle").innerHTML=(CUR_MONTH?monthLabel(CUR_MONTH):"")+" <span class='em'>"+(kind==="smart"?"삼성 스마트 패키지":"삼성 AI신혼가전")+"</span> · 참고";
+    $("#hdTitle").innerHTML=(CUR_MONTH?monthLabel(CUR_MONTH):"")+" <span class='em'>"+(kind==="smart"?"삼성 "+ssNm("full"):"삼성 AI신혼가전")+"</span> · 참고";
     $("#hdMeta").innerHTML="<span><b>참고</b> 조회형 (운영안 열람)</span>";
   } else if(view==="lo_ss" || view==="lo_lg"){
     currentPromo=view;
@@ -3095,7 +3099,7 @@ function renderPromoCards(){
   const wrap=$("#promoCardsWrap");
   const brands=[["lg","LG"],["ss","삼성"],["ck","쿠쿠"]];
   wrap.innerHTML = brands.map(([bk,label])=>{
-    const ps = PROMO_ORDER.filter(p=>PROMOS[p].brand===bk && !(bk==="ss" && p==="ss_amount"));  /* ★260906 ss_amount는 순서 고정 위해 extra로 이동 */
+    const ps = PROMO_ORDER.filter(p=>PROMOS[p].brand===bk && !(bk==="ss" && (p==="ss_amount" || PROMOS[p].cardLast)));  /* ★260906 ss_amount는 순서 고정 위해 extra로 이동 */
     /* ★260804 조기 return 제거 — PROMO_ORDER에 해당 브랜드 판촉이 0건이어도
        참고뷰(다품목·구독FST·스마트PKG·AI신혼·랜드온리·쿠쿠다품목) 고정카드는 노출돼야 한다.
        8월(promo_order=["allstar"], LG만)에서 삼성 브랜드행이 통째로 사라져
@@ -3122,7 +3126,7 @@ function renderPromoCards(){
       var SD=SS_DATA[CUR_MONTH];
       if(SD.smart){
         var _mx=(SD.smart.gugan&&SD.smart.gugan.ben&&SD.smart.gugan.ben.length)?Math.max.apply(null,SD.smart.gugan.ben)+"만":"400만";
-        extra+=`<div class="pcard" data-brand="ss" onclick="go('ss_smart')"><div class="pn">스마트 패키지</div><div class="pd">2품목↑ 품목수별<br>최대 ${_mx} C/B</div><span class="cnt ref">전지점</span></div>`;
+        extra+=`<div class="pcard" data-brand="ss" onclick="go('ss_smart')"><div class="pn">${ssNm("full")}</div><div class="pd">2품목↑ 품목수별<br>최대 ${_mx} C/B</div><span class="cnt ref">전지점</span></div>`;
       }
       if(SD.honeymoon){
         extra+=`<div class="pcard" data-brand="ss" onclick="go('ss_hm')"><div class="pn">AI신혼가전</div><div class="pd">모델별 캐시백<br>대물5ㆍ소물3만</div><span class="cnt ref">전지점</span></div>`;
@@ -3137,6 +3141,11 @@ function renderPromoCards(){
         extra+=`<div class="pcard" data-brand="ss" onclick="go('ss_amount')"><div class="pn">${nm}</div><div class="pd">${line}</div><span class="cnt" id="cnt-ss_amount"></span></div>`;
       }
     }
+    /* ★261236 cardLast — 삼성 카드 순서 유지(스마트PKG→모델별→금액대) 위해 맨 뒤에 렌더 */
+    if(bk==="ss") PROMO_ORDER.filter(p=>PROMOS[p].brand==="ss" && PROMOS[p].cardLast).forEach(p=>{
+      const {nm,line} = pcardSummary(p);
+      extra+=`<div class="pcard" data-brand="ss" onclick="go('${p}')"><div class="pn">${nm}</div><div class="pd">${line}</div><span class="cnt" id="cnt-${p}"></span></div>`;
+    });
     /* ★260825 쿠쿠 다품목 고정카드 — 제3브랜드, PROMO_ORDER 미편입(참고뷰 전용)
        ★260826 쿠쿠 추가판촉을 별도 카드·별도 판촉으로 분리(LG 월다품목/구독FST와 동일 패턴) */
     if(bk==="ck" && typeof CUCKOO_DATA!=="undefined" && CUCKOO_DATA[CUR_MONTH]){
@@ -3476,7 +3485,7 @@ function mfSearch(){
   if(typeof SS_DATA!=="undefined" && SS_DATA[mk]){
     var S=SS_DATA[mk];
     if(S.smart){
-      Object.keys(S.smart.items).forEach(function(k){ S.smart.items[k].forEach(function(m){ put(m,"ss_smart",k,""); }); });
+      Object.keys(S.smart.items).forEach(function(k){ S.smart.items[k].forEach(function(m){ put(m,"ss_smart",k,(S.smart.setOnly&&S.smart.setOnly[m])?"무빙스탠드 동시구매 시만 ("+S.smart.setOnly[m].join("·")+")":""); }); });
       /* ★260804 라이트 품목 — 혜택 성격이 달라 라벨로 구분 표기 */
       if(S.smart.light && S.smart.light.items){
         var _LP=S.smart.light.price||{};
@@ -3518,7 +3527,7 @@ function mfSearch(){
         var p=normModel(pp); if(p.indexOf(q)<0) return;
         mp[pp].forEach(function(cc){
           var c=normModel(cc), dc=det[c]; if(!dc || c===p) return;
-          Object.keys(dc).forEach(function(k){ addQ.push([p,k,dc[k].item,(dc[k].extra?dc[k].extra+" · ":"")+"구성품 "+c+" 기준"]); });
+          Object.keys(dc).forEach(function(k){ var _so=k==='ss_smart'&&(((SS_DATA[mk]||{}).smart||{}).setOnly||{})[c]; if(_so&&_so.indexOf(p)<0) return; addQ.push([p,k,dc[k].item,(dc[k].extra?dc[k].extra+" · ":"")+"구성품 "+c+" 기준"]); });
         });
       });
     });
@@ -3660,7 +3669,7 @@ function buildModelDetail(){
   if(typeof SS_DATA!=="undefined" && SS_DATA[mk]){
     var S=SS_DATA[mk];
     if(S.smart){
-      Object.keys(S.smart.items).forEach(function(k){ S.smart.items[k].forEach(function(m){ put(m,"ss_smart",k,""); }); });
+      Object.keys(S.smart.items).forEach(function(k){ S.smart.items[k].forEach(function(m){ put(m,"ss_smart",k,(S.smart.setOnly&&S.smart.setOnly[m])?"무빙스탠드 동시구매 시만 ("+S.smart.setOnly[m].join("·")+")":""); }); });
       /* ★260804 라이트 품목 — 혜택 성격이 달라 라벨로 구분 표기 */
       if(S.smart.light && S.smart.light.items){
         var _LP=S.smart.light.price||{};
