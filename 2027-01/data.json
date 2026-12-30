@@ -1,7 +1,8 @@
 {
  "months": {
   "promo_order": [
-   "inshop"
+   "inshop",
+   "close_mv"
   ],
   "promos": {
    "inshop": {
@@ -106,6 +107,90 @@
      "구독 판매건 <b>출하가</b> 적용(전자랜드 전산기준)",
      "동일 고객번호 지급제외(3개월 內 다품목성 수혜 고객번호)",
      "특판성 의심 전표 지급제외(정도경영그룹 협조)"
+    ]
+   },
+   "close_mv": {
+    "brand": "lg",
+    "name": "LG 폐점이관",
+    "title": "'27.1월 <span class='em'>LG 폐점이관</span> 판촉",
+    "weekly": false,
+    "unitText": "지점별 2주간",
+    "meta": "폐점 고객 이탈방지 · 이관점 <b>5개점</b> · <b>지점별 14일간</b>(평택본점 1/1~1/14 · 그 외 4개점 1/8~1/21)",
+    "dataFile": "data/close_mv.json",
+    "cbHead": [
+     "700 ↑",
+     "1,000 ↑",
+     "1,200 ↑",
+     "1,500 ↑",
+     "2,000 ↑"
+    ],
+    "cbRows": [],
+    "cbSum": [
+     "캐시백 (3%)",
+     "20만",
+     "30만",
+     "35만",
+     "45만",
+     "60만"
+    ],
+    "cbTitle": "판촉 내용 — 700만 이상 구매 시 금액대별 캐시백",
+    "cbNote": "구독건도 금액대 실적으로 인정 — 단, <b style='color:var(--lg-red)'>일시불 캐시백 대상 1건 포함 필수</b>",
+    "exclude": "<span class='hl' style='white-space:nowrap'>AV(사운드바)</span> · <span class='hl' style='white-space:nowrap'>스타일러</span> · <span class='hl' style='white-space:nowrap'>청소기</span> · <span class='hl' style='white-space:nowrap'>식기세척기</span> · <span class='hl' style='white-space:nowrap'>전기레인지</span> · <span class='hl' style='white-space:nowrap'>오븐/전자레인지</span>",
+    "excludeStrong": true,
+    "excludeSub": "※ 구매금액 계산 전 必 확인 — 위 품목 금액은 <b>빼고</b> 700만 이상이어야 지급",
+    "cardTags": [
+     "삼성",
+     "롯데",
+     "NH농협",
+     "신한",
+     "우리"
+    ],
+    "cardOff": [
+     "국민",
+     "현대",
+     "BC계열"
+    ],
+    "cardSub": "※ 27.1월 전 판촉 <b>5대 카드</b> 공통 적용 (하나·국민·현대·BC계열 제외)",
+    "deliverHead": "<span style='color:var(--lg-red)'>1월~2월</span> 인도 → 27.3월 C/B 통합반영 (판매 후 익익월 일괄 반영)",
+    "flow": [
+     [
+      "판매",
+      "27.1월",
+      "행사기간 내",
+      1
+     ],
+     [
+      "인도 완료",
+      "27.1월~2월",
+      "판매월포함 2개월",
+      1
+     ],
+     [
+      "검증",
+      "27.3월 初",
+      "상품기획G 검증 必",
+      0
+     ],
+     [
+      "반영",
+      "27.3월",
+      "C/B 대상 반영",
+      0
+     ],
+     [
+      "지급",
+      "3월末~4월初",
+      "카드사별 상이",
+      0
+     ]
+    ],
+    "flowNote": "27.1월 이후 인도건은 셀아웃 사전공유 필요, 판매 후 <b>2개월 이상 경과건 인정 불가</b>",
+    "cautions": [
+     "<b>행사기간 內 판매</b> 및 인도조건 內 <b>배송 완료건</b> 한정 지급",
+     "동일품목 <b>3대 이상</b> 구매건 제외",
+     "전표당 인수자 <b>2명까지만</b> 인정",
+     "<b>일시불 캐시백 대상 1건</b> 포함 필수",
+     "구독 판매건 <b>출하가</b> 적용(전자랜드 전산기준)"
     ]
    }
   },
@@ -271,6 +356,48 @@
      "code": "302490",
      "start": "2027-01-08",
      "end": "2027-01-11",
+     "note": "확정"
+    }
+   ],
+   "close_mv": [
+    {
+     "region": "경인",
+     "store": "평택본점",
+     "code": "302170",
+     "start": "2027-01-01",
+     "end": "2027-01-14",
+     "note": "확정"
+    },
+    {
+     "region": "서부",
+     "store": "첨단점",
+     "code": "301470",
+     "start": "2027-01-08",
+     "end": "2027-01-21",
+     "note": "확정"
+    },
+    {
+     "region": "남부",
+     "store": "상남점",
+     "code": "300270",
+     "start": "2027-01-08",
+     "end": "2027-01-21",
+     "note": "확정"
+    },
+    {
+     "region": "서부",
+     "store": "익산점",
+     "code": "300150",
+     "start": "2027-01-08",
+     "end": "2027-01-21",
+     "note": "확정"
+    },
+    {
+     "region": "서부",
+     "store": "여수본점",
+     "code": "300240",
+     "start": "2027-01-08",
+     "end": "2027-01-21",
      "note": "확정"
     }
    ]
