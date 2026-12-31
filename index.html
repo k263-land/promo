@@ -867,7 +867,11 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
 body.pcl header{padding:12px 24px 12px}
 body.pcl header .hd{max-width:1560px}
 body.pcl header h1{font-size:23px;margin:4px 0 2px}
-body.pcl header .hd-meta{margin-top:3px}
+/* ★261243 판촉 종수·조회권한 = 제목과 같은 줄 우측. 폭이 모자라면 자동으로 아랫줄 */
+body.pcl header .hd-left{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:18px}
+body.pcl header .hd-left>*{flex:0 0 100%}
+body.pcl header .hd-left>h1,body.pcl header .hd-left>.hd-meta{flex:0 1 auto}
+body.pcl header .hd-meta{margin-top:0}
 body.pcl .wrap{max-width:1608px;padding:0 24px 40px;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;align-items:start}
 body.pcl.pcl-open .wrap{grid-template-columns:minmax(0,1fr) 270px}
 body.pcl #view-home{display:contents}
@@ -938,6 +942,8 @@ body.pcl header .hd-left{flex:1 1 0;min-width:0}
 body.pcl header h1{white-space:nowrap}
 body.pcl header .hd-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
 body.pcl header .hd-meta>*{margin-right:10px}
+body.pcl header .hd-meta>:last-child{margin-right:0}
+body.pcl header .hd-left{column-gap:14px}
 body.pcl header #monthBar{margin-top:6px !important}
 body.pcl header .hd-actions{flex:0 0 auto;flex-wrap:nowrap;gap:5px;width:auto}
 body.pcl header .hd-actions .btn{padding:7px 8px;font-size:11.5px;white-space:nowrap}
@@ -1076,7 +1082,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261242";
+const APP_VER = "261243";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -3065,7 +3071,8 @@ function showGate(){
 function showScopeBadge(){
   const meta=$("#hdMeta");
   if(meta && SCOPE){
-    const chip=document.createElement("span");
+    meta.querySelectorAll(".scope-chip").forEach(x=>x.remove());   /* ★261243 월 변경 때 조회권한이 두 번 표시되던 것 정정 */
+    const chip=document.createElement("span"); chip.className="scope-chip";
     chip.innerHTML=`조회권한 <b>${SCOPE.label}</b>`;
     meta.appendChild(chip);
   }
@@ -3136,6 +3143,7 @@ function go(view, filterCode){
     if(typeof DAPUM_DATA!=="undefined" && DAPUM_DATA[CUR_MONTH] && DAPUM_DATA[CUR_MONTH].items) lgN++;
     if(typeof GUDOK_DATA!=="undefined" && GUDOK_DATA[CUR_MONTH] && GUDOK_DATA[CUR_MONTH].items) lgN++;
     if(WBABY_DATA[CUR_MONTH]) lgN++;
+    if(CUR_MONTH>="2027-01" && LO_DATA[CUR_MONTH] && LO_DATA[CUR_MONTH].weeks && Object.values(LO_DATA[CUR_MONTH].weeks).some(w=>w.brands&&w.brands.lg)) lgN++;   /* ★261243 LG 랜드온리 집계 누락 보정(27.1월~) */
     if(typeof SS_DATA!=="undefined" && SS_DATA[CUR_MONTH]){
       if(SS_DATA[CUR_MONTH].smart) ssN++;
       if(SS_DATA[CUR_MONTH].honeymoon) ssN++;
