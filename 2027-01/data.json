@@ -7700,6 +7700,9 @@
           "model": "FH25EA.AKOR"
          },
          {
+          "model": "FH25EAX.AKOR"
+         },
+         {
           "model": "FH25EAX.CKOR"
          },
          {
@@ -7820,6 +7823,10 @@
          },
          {
           "model": "HY856RNAAP.AKOR",
+          "tag": "구독 ONLY"
+         },
+         {
+          "model": "HY856RSAAP.AKOR",
           "tag": "구독 ONLY"
          },
          {
