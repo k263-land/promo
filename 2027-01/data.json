@@ -1998,6 +1998,11 @@
        "gubun": "시네빔",
        "model": "PU600U.BKR",
        "note": null
+      },
+      {
+       "gubun": "시네빔",
+       "model": "HU925V.BKR",
+       "note": null
       }
      ]
     },
@@ -2039,129 +2044,17 @@
      "no": 6,
      "nm": "PC",
      "models": [
-      "26년 그램Pro",
-      "26년 그램Pro_360",
-      "26년 그램"
+      "27년 그램Pro"
      ],
      "detail": [
       {
-       "gubun": "26년 그램Pro",
-       "model": "17Z90TR-E.AD7HK",
+       "gubun": "27년 그램Pro",
+       "model": "16Z99V-K.AS50K",
        "note": null
       },
       {
-       "gubun": "26년 그램Pro",
-       "model": "17Z90TR-E.AA5HK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90TR-E.AD7HK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90TR-E.AA5HK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "17Z90U-G.AU70K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "17Z90U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90U-K.AU7HK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90U-K.AU70K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90U-G.AU70K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90U-G.AS5MK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z90U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z95U-G.AU70K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z95U-G.AS5MK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro",
-       "model": "16Z95U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro_360",
-       "model": "16T95TP-K.AA70K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램Pro_360",
-       "model": "16T95TP-K.AA50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "15Z90U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "15Z95U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "14Z90U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "14Z95U-G.AS50K",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "15Z90U-G.AS5DK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "15Z95U-G.AS5DK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "14Z90U-G.AS5DK",
-       "note": null
-      },
-      {
-       "gubun": "26년 그램",
-       "model": "14Z95U-G.AS5DK",
+       "gubun": "27년 그램Pro",
+       "model": "14Z99V-K.AS50K",
        "note": null
       }
      ]
@@ -2949,11 +2842,6 @@
       },
       {
        "gubun": "AI 워시타워",
-       "model": "WA2525EGHF.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "AI 워시타워",
        "model": "WA2525GEHF.AKOR",
        "note": null
       },
@@ -3163,6 +3051,31 @@
        "note": null
       },
       {
+       "gubun": "건조기 25Kg",
+       "model": "RD25ESR.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "건조기 25Kg",
+       "model": "RD25GSR.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "건조기 25Kg",
+       "model": "RD25KSR.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "건조기 25Kg",
+       "model": "RD25VSR.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "건조기 25Kg",
+       "model": "RD25ISR.AKOR",
+       "note": null
+      },
+      {
        "gubun": "건조기 21Kg",
        "model": "RD21EN.AKOR",
        "note": null
@@ -3174,7 +3087,8 @@
      "nm": "스타일러",
      "models": [
       "오브제 5벌_'26년",
-      "오브제 3벌_'26년"
+      "오브제 3벌_'26년",
+      "오브제 5벌_'27년"
      ],
      "detail": [
       {
@@ -3215,6 +3129,21 @@
       {
        "gubun": "오브제 3벌_'26년",
        "model": "SC3RBE51.BKOR",
+       "note": null
+      },
+      {
+       "gubun": "오브제 5벌_'27년",
+       "model": "SC5GMR81K.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "오브제 5벌_'27년",
+       "model": "SC5MBR81K.AKOR",
+       "note": null
+      },
+      {
+       "gubun": "오브제 5벌_'27년",
+       "model": "SC5MBR71K.AKOR",
        "note": null
       }
      ]
@@ -3287,7 +3216,8 @@
       "로보킹AI올인원",
       "로니",
       "로니 (PTO)",
-      "로니 신모델 (PTO)"
+      "로니 신모델 (PTO)",
+      "로니(신모델)"
      ],
      "detail": [
       {
@@ -3389,6 +3319,21 @@
        "gubun": "로니 신모델 (PTO)",
        "model": "N96THU1-S2.CKOR",
        "note": null
+      },
+      {
+       "gubun": "로니(신모델)",
+       "model": "N96THO1.CKOR",
+       "note": null
+      },
+      {
+       "gubun": "로니(신모델)",
+       "model": "N96TWU1.CKOR",
+       "note": null
+      },
+      {
+       "gubun": "로니(신모델)",
+       "model": "N96THU1.CKOR",
+       "note": null
       }
      ]
     },
@@ -3396,37 +3341,14 @@
      "no": 19,
      "nm": "에어컨",
      "models": [
-      "아트쿨",
       "타워1",
       "휘센뷰프로",
-      "휘센뷰2(신)",
-      "휘센뷰1(신)",
-      "휘센뷰1(신)_공용",
       "타워(일반형조합내기)_구독",
-      "뷰1등급_구독",
       "뷰1프로",
       "뷰14S",
-      "뷰13S",
-      "뷰22S",
-      "뷰21S",
       "타워1(기획)"
      ],
      "detail": [
-      {
-       "gubun": "아트쿨",
-       "model": "SQ07EDETHS2.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "아트쿨",
-       "model": "SQ07EDETHS.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "아트쿨",
-       "model": "SQ07EDETHS1.AKOR",
-       "note": null
-      },
       {
        "gubun": "타워1",
        "model": "FQ18FN5BAN.AKOR",
@@ -3528,36 +3450,6 @@
        "note": null
       },
       {
-       "gubun": "휘센뷰2(신)",
-       "model": "FQ18FU1BBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "휘센뷰2(신)",
-       "model": "FQ18FU2BBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "휘센뷰1(신)",
-       "model": "FQ18FV3EBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "휘센뷰1(신)",
-       "model": "FQ22FV3EBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "휘센뷰1(신)_공용",
-       "model": "FQ22FV3EAN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "휘센뷰2(신)",
-       "model": "FQ22FU2EAN.AKOR",
-       "note": null
-      },
-      {
        "gubun": "타워(일반형조합내기)_구독",
        "model": "FQ18FN5BUN.AKOR",
        "note": null
@@ -3565,11 +3457,6 @@
       {
        "gubun": "타워(일반형조합내기)_구독",
        "model": "FQ18FN5HUN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰1등급_구독",
-       "model": "FQ18FV3EEN.AKOR",
        "note": null
       },
       {
@@ -3675,41 +3562,6 @@
       {
        "gubun": "뷰14S",
        "model": "FQ18GV4EBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰13S",
-       "model": "FQ18GV3EEN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰13S",
-       "model": "FQ22GV3EAN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰13S",
-       "model": "FQ18GV3EBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰13S",
-       "model": "FQ18GV3BBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰22S",
-       "model": "FQ22GU2EAN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰22S",
-       "model": "FQ18GU2BBN.AKOR",
-       "note": null
-      },
-      {
-       "gubun": "뷰21S",
-       "model": "FQ18GU1BBN.AKOR",
        "note": null
       },
       {
@@ -4024,16 +3876,6 @@
       "그램_기획모델"
      ],
      "detail": [
-      {
-       "gubun": "그램 14~17(S/T모델)",
-       "model": "17Z90S-G.AA5DK",
-       "note": null
-      },
-      {
-       "gubun": "그램 14~17(S/T모델)",
-       "model": "16Z90S-G.AA5DK",
-       "note": null
-      },
       {
        "gubun": "그램 14~17(S/T모델)",
        "model": "15Z90T-G.AA50K",
@@ -4375,7 +4217,7 @@
   "periods": [
    {
     "ver": "v1",
-    "label": "1/1~1/31일",
+    "label": "1/1~2/1일",
     "qty": [
      2,
      3,
@@ -4428,14 +4270,72 @@
      480
     ],
     "from": "2027-01-01",
-    "to": "2027-01-31",
+    "to": "2027-02-01",
     "change": "<b>12/18 증액 기준 유지</b> — 2/3/6/9/12품목 단계 상승 (최대 480만)"
    }
   ],
-  "written": "26/12/30(수)",
+  "written": "26/12/31(목)",
   "latestVer": "v1",
   "modeldiff": {},
   "monthdiff": {
+   "시네빔": {
+    "added": [
+     "HU925V.BKR"
+    ],
+    "removed": []
+   },
+   "PC": {
+    "added": [
+     "16Z99V-K.AS50K",
+     "14Z99V-K.AS50K"
+    ],
+    "removed": [
+     "17Z90TR-E.AD7HK",
+     "17Z90TR-E.AA5HK",
+     "16Z90TR-E.AD7HK",
+     "16Z90TR-E.AA5HK",
+     "17Z90U-G.AU70K",
+     "17Z90U-G.AS50K",
+     "16Z90U-K.AU7HK",
+     "16Z90U-K.AU70K",
+     "16Z90U-G.AU70K",
+     "16Z90U-G.AS5MK",
+     "16Z90U-G.AS50K",
+     "16Z95U-G.AU70K",
+     "16Z95U-G.AS5MK",
+     "16Z95U-G.AS50K",
+     "16T95TP-K.AA70K",
+     "16T95TP-K.AA50K",
+     "15Z90U-G.AS50K",
+     "15Z95U-G.AS50K",
+     "14Z90U-G.AS50K",
+     "14Z95U-G.AS50K",
+     "15Z90U-G.AS5DK",
+     "15Z95U-G.AS5DK",
+     "14Z90U-G.AS5DK",
+     "14Z95U-G.AS5DK"
+    ]
+   },
+   "세탁기": {
+    "added": [
+     "RD25ESR.AKOR",
+     "RD25GSR.AKOR",
+     "RD25KSR.AKOR",
+     "RD25VSR.AKOR",
+     "RD25ISR.AKOR"
+    ],
+    "removed": [
+     "WA2525EGHF.AKOR"
+    ]
+   },
+   "스타일러": {
+    "added": [
+     "SC5GMR81K.AKOR",
+     "SC5MBR81K.AKOR",
+     "SC5MBR71K.AKOR"
+    ],
+    "removed": []
+   },
    "로봇청소기": {
     "added": [
      "N95THO-S.CKOR",
@@ -4449,9 +4349,41 @@
      "N96TWU1-S.CKOR",
      "N96TWU1-S2.CKOR",
      "N96THU1-S.CKOR",
-     "N96THU1-S2.CKOR"
+     "N96THU1-S2.CKOR",
+     "N96THO1.CKOR",
+     "N96TWU1.CKOR",
+     "N96THU1.CKOR"
     ],
     "removed": []
+   },
+   "에어컨": {
+    "added": [],
+    "removed": [
+     "SQ07EDETHS2.AKOR",
+     "SQ07EDETHS.AKOR",
+     "SQ07EDETHS1.AKOR",
+     "FQ18FU1BBN.AKOR",
+     "FQ18FU2BBN.AKOR",
+     "FQ18FV3EBN.AKOR",
+     "FQ22FV3EBN.AKOR",
+     "FQ22FV3EAN.AKOR",
+     "FQ22FU2EAN.AKOR",
+     "FQ18FV3EEN.AKOR",
+     "FQ18GV3EEN.AKOR",
+     "FQ22GV3EAN.AKOR",
+     "FQ18GV3EBN.AKOR",
+     "FQ18GV3BBN.AKOR",
+     "FQ22GU2EAN.AKOR",
+     "FQ18GU2BBN.AKOR",
+     "FQ18GU1BBN.AKOR"
+    ]
+   },
+   "소물 PC": {
+    "added": [],
+    "removed": [
+     "17Z90S-G.AA5DK",
+     "16Z90S-G.AA5DK"
+    ]
    }
   },
   "ganSame": true,
@@ -4459,7 +4391,7 @@
   "changeLines": [
    {
     "ver": "v1",
-    "text": "구간표 <b style='color:var(--ss-blue)'>12/18 증액 기준 유지 ↑</b> (2/3/6/9/12품목, 최대 480만) · <b style='color:var(--lg-red)'>로봇청소기 로니 12모델 추가</b> (PTO 6 · 신모델 PTO 6) — 대물23·소물6 · 495모델. 적용카드 5대(하나 제외)"
+    "text": "구간표 <b style='color:var(--ss-blue)'>12/18 증액 기준 유지 ↑</b> <span style='white-space:nowrap'>(2/3/6/9/12품목, 최대 480만)</span><br>대상모델 483 → <b>465</b> (대물 23·소물 6품목)<br><b style='color:var(--ss-blue)'>추가 26</b> : <span style='white-space:nowrap'>로봇청소기 로니 15</span> · <span style='white-space:nowrap'>건조기 25Kg 5</span> · <span style='white-space:nowrap'>스타일러 27년형 3</span> · <span style='white-space:nowrap'>27년 그램Pro 2</span> · <span style='white-space:nowrap'>시네빔 1</span><br><b style='color:var(--lg-red)'>제외 44</b> : PC 26, 에어컨 17, 워시타워 1"
    }
   ],
   "prevMonth": "2026-12",
@@ -4479,6 +4411,22 @@
   "goodNotice": [
    "↑ 12/18 증액된 구간, 1월에도 그대로 적용",
    "12월 초(12/1~12/17) 대비 <span style='white-space:nowrap'>3품목 15→30만</span> · <span style='white-space:nowrap'>6품목 60→90만</span> · <span style='white-space:nowrap'>9품목 135→180만</span> · <span style='white-space:nowrap'>12품목 300→360만</span> · <span style='white-space:nowrap'>16품목 400→480만</span>"
+  ],
+  "mdSplit": true,
+  "periodSub": "품목수 합산기간 1/1~1/31",
+  "fieldNotice": [
+   "<b style='color:var(--lg-red)'>1월부터 다품목 대상 제외 — 판매 전 모델 확인 필수</b>",
+   "ㆍ<b style='color:var(--lg-red)'>에어컨</b> : <span style='white-space:nowrap'>뷰1 3시리즈</span> · <span style='white-space:nowrap'>뷰2(뷰21S·22S 포함)</span> · <span style='white-space:nowrap'>아트쿨</span>",
+   "ㆍ<b style='color:var(--lg-red)'>PC</b> : <span style='white-space:nowrap'>26년형 그램·그램Pro 24모델</span> · <span style='white-space:nowrap'>17Z90S/16Z90S-G.AA5DK</span>",
+   "ㆍ<b style='color:var(--lg-red)'>워시타워</b> : <span style='white-space:nowrap'>WA2525EGHF.AKOR</span>"
+  ],
+  "caut": [
+   "동일품목 모델 <b>2개 구매 시 적용불가</b> (예: TV 2대→1대 적용)",
+   "구독도 품목수 인정 — 단, <b>일시불 1건 이상 必</b> (구독만은 제외)",
+   "<b>대형 1품목 + 소형가전</b>도 적용 (예: TV+소형 PC → 5만+3만 = 8만)",
+   "전표당 인수자는 <b>2명까지만</b> 인정 (3명부터 지급제외)",
+   "판촉별 <b>고객번호 1명만</b> 지급 (동일판촉대 동일고객번호건 제외)",
+   "구독 판매건 <b>출하가</b> 적용 (전자랜드 전산 기준)"
   ]
  },
  "ss": {
