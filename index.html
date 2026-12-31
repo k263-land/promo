@@ -528,6 +528,26 @@ body.m #mfResult .tbl-scroll,body.m #rcResult .tbl-scroll{overflow-x:auto;-webki
 .mf-row{display:flex;gap:8px;align-items:stretch}
 .mf-row input{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 13px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink);outline:none}
 .mf-row input:focus{border-color:var(--lg-red)}
+#pmSec{margin-bottom:22px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lg-red);border-radius:12px;padding:12px 16px}
+#pmSec.ss{border-left-color:var(--ss-blue)}#pmSec.ck{border-left-color:var(--ck-orange)}
+.pm-row{display:flex;align-items:center;gap:10px}
+.pm-row label{font-size:14px;font-weight:800;white-space:nowrap}
+.pm-row input{flex:1;min-width:0;height:42px;border:1.5px solid var(--line);border-radius:9px;padding:0 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink);outline:none}
+.pm-row input:focus{border-color:var(--lg-red)}
+.pm-row .btn{flex:0 0 auto;height:42px;padding:0 16px;white-space:nowrap}
+.pm-sum{margin:12px 0 6px;font-size:13px;color:var(--ink-2)}.pm-sum b{color:var(--lg-red)}
+.pm-none{margin-top:12px;font-size:14px;font-weight:800;color:var(--lg-red)}
+.pm-scroll{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.pm-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.pm-tbl th{position:sticky;top:0;background:#F1F2F5;font-size:12px;font-weight:700;color:var(--ink-2);padding:8px 10px;text-align:left;white-space:nowrap;z-index:1}
+.pm-tbl td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:middle;line-height:1.5}
+.pm-tbl .pm-m{font-weight:800;white-space:nowrap}.pm-tbl mark{background:#FCEB7A;color:inherit;border-radius:2px}
+.pm-tbl .ex{color:var(--ink-3);margin-left:4px}.pm-tbl .ex b{color:var(--lg-red);font-weight:800}.pm-tbl .xb{cursor:pointer;margin:1px 4px 1px 0}
+body.m #pmSec{padding:10px 11px;margin-bottom:16px}
+body.m .pm-row{flex-wrap:wrap;gap:7px}body.m .pm-row label{flex:0 0 100%;font-size:13px}
+body.m .pm-tbl{font-size:11.5px}body.m .pm-tbl th,body.m .pm-tbl td{padding:7px 6px}
+body.m .pm-tbl .pm-m{white-space:normal;word-break:normal;min-width:92px}
+@media print{#pmSec{display:none !important}}
 .mf-sbtn{flex:0 0 auto;width:88px;height:46px;display:flex;align-items:center;justify-content:center;text-align:center}
 .mf-clearbtn{background:var(--ink-4,#e8eaed);color:var(--ink-2);border:1px solid var(--line,#d5d8dc);font-weight:700}
 .mf-clearbtn:hover{background:#dcdfe3}
@@ -1034,7 +1054,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
 
       <div id="mfPaneSearch">
         <div class="mf-row">
-          <input type="search" id="mfInput" placeholder="모델코드 입력 (예: OLED65, KQ85, RS84)">
+          <input type="search" id="mfInput" placeholder="모델코드 입력 (예: OLED65, KQ85, N96*)">
           <button class="btn mf-sbtn mf-clearbtn" id="mfBtn" type="button" aria-label="모델 조회 입력 초기화">초기화</button>
         </div>
         <div class="mf-warn"><span class="mf-warn-mark">※ 주의)</span> <span class="mf-warn-t1">해당 내용은 참고정보로 활용</span><span class="mf-warn-sep"> - </span><span class="mf-warn-t2">SET모델/자모델 차이로 연동오류 발생할 수 있음</span></div>
@@ -1064,6 +1084,12 @@ body.pcl.pcl-open .pcard .cnt{display:none}
 </div>
 
 <!-- ═══════════ PROMO DETAIL (템플릿 컨테이너, JS로 채움) ═══════════ -->
+<section id="pmSec" style="display:none">
+  <div class="pm-row"><label for="pmInput">🔍 이 판촉 모델 조회</label>
+    <input type="search" id="pmInput" autocomplete="off" placeholder="모델코드 입력 (예: N96*)">
+    <button class="btn mf-clearbtn" id="pmClear" type="button">초기화</button></div>
+  <div id="pmResult"></div>
+</section>
 <div class="view" id="view-promo"></div>
 
 <footer>
@@ -1082,7 +1108,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261244";
+const APP_VER = "261245";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1568,7 +1594,7 @@ function renderLO(brand){
     "</div></section>");
 
   $("#view-promo").querySelectorAll(".lo-wk").forEach(function(btn){
-    btn.addEventListener("click", function(){ loWeek=this.getAttribute("data-wk"); loStoreQ=""; loRegion=""; renderLO(loBrand); });
+    btn.addEventListener("click", function(){ loWeek=this.getAttribute("data-wk"); loStoreQ=""; loRegion=""; renderLO(loBrand); pmRender(); });
   });
   var gl=$("#loGoStore");
   if(gl) gl.addEventListener("click", function(){ var t=$("#loStoreSec"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
@@ -1578,7 +1604,7 @@ function renderLO(brand){
     var sr=$("#loSelRegion");
     if(sr) sr.addEventListener("change", function(){ loRegion=this.value; loRenderStores(); });
     var sw=$("#loSelWeek");
-    if(sw) sw.addEventListener("change", function(){ loWeek=this.value; loStoreQ=""; renderLO(loBrand); var t=$("#loStoreSec"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+    if(sw) sw.addEventListener("change", function(){ loWeek=this.value; loStoreQ=""; renderLO(loBrand); pmRender(); var t=$("#loStoreSec"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
     loRenderStores();
   }
 }
@@ -1854,7 +1880,7 @@ function ssRenderModel(){
     diffHtml+
     "<button type='button' id='ssToggle' class='dm-toggle'>모델별 상세조회 <b>"+list.length+"</b>개 <span class='chev'>"+(ssOpen?'▲':'▼')+"</span></button>"+
     "<div id='ssDetail' style='display:"+(ssOpen?'block':'none')+"'>"+
-      "<div class='dm-search'><input type='search' id='ssSearch' placeholder='모델코드 검색' value='"+ssQuery.replace(/'/g,"&#39;")+"'></div>"+
+      "<div class='dm-search'><input type='search' id='ssSearch' placeholder='이 품목 안에서 모델 검색' value='"+ssQuery.replace(/'/g,"&#39;")+"'></div>"+
       (isSmart?"":"<div class='ss-filter'><label><input type='checkbox' id='ssRecChk' "+(ssRecOnly?'checked':'')+"> 혼수추천모델(●)만 보기</label></div>")+
       "<div class='dm-tbl-wrap'><table class='dm-tbl'><thead><tr>"+
         "<th class='th-item'>품목</th>"+
@@ -1886,7 +1912,7 @@ function ssRenderRows(list){
   var q=ssQuery.trim().toLowerCase();
   var arr=list.filter(function(r){
     var m=isSmart?r:r.model;
-    if(q && m.toLowerCase().indexOf(q)<0) return false;
+    if(q && !mqHit(m,q)) return false;
     if(!isSmart && ssRecOnly && !r.rec) return false;
     return true;
   });
@@ -2152,7 +2178,7 @@ function gudokRenderModel(){
       "<div class='dm-mb'>"+grp+"</div>"+diffHtml+
       "<button type='button' id='gudokToggle' class='dm-toggle'>모델별 상세조회 <b>"+it.detail.length+"</b>개 <span class='chev'>"+(gudokOpen?'▲':'▼')+"</span></button>"+
       "<div id='gudokDetail' style='display:"+(gudokOpen?'block':'none')+"'>"+
-        "<div class='dm-search'><input type='search' id='gudokSearch' placeholder='모델코드 검색' value='"+gudokQuery.replace(/'/g,"&#39;")+"'></div>"+
+        "<div class='dm-search'><input type='search' id='gudokSearch' placeholder='이 품목 안에서 모델 검색' value='"+gudokQuery.replace(/'/g,"&#39;")+"'></div>"+
         "<div class='dm-tbl-wrap'><table class='dm-tbl'><thead><tr>"+
           "<th data-key='model' class='th-sort'>모델<span class='sar' id='gudok-sar-model'></span></th>"+
         "</tr></thead><tbody id='gudokTbody'></tbody></table></div></div>";
@@ -2171,7 +2197,7 @@ function gudokRenderModel(){
 }
 function gudokRenderRows(it){
   var q=gudokQuery.trim().toLowerCase();
-  var list=it.detail.filter(function(r){ return !q || r.model.toLowerCase().indexOf(q)>=0; });
+  var list=it.detail.filter(function(r){ return !q || mqHit(r.model,q); });
   list.sort(function(a,b){ return a.model.localeCompare(b.model,'ko')*gudokSort.dir; });
   var tb=$("#gudokTbody");
   tb.innerHTML = list.length ? list.map(function(r){return "<tr><td class='td-model'>"+r.model+crossBadges(r.model,'gudok')+"</td></tr>";}).join("") : "<tr><td colspan='1' class='dm-empty'>검색 결과가 없습니다.</td></tr>";
@@ -2310,7 +2336,7 @@ function ckRenderModel(){
   }
   p.innerHTML="<div class='dm-mh'><span class='t'>"+c.cat+"</span><span class='badge'>"+c.models.length+"개 모델</span></div>"+
     diffHtml+
-    "<div class='dm-search'><input type='search' id='ckSearch' placeholder='모델코드 검색' value='"+ckQuery.replace(/'/g,"&#39;")+"'></div>"+
+    "<div class='dm-search'><input type='search' id='ckSearch' placeholder='이 품목 안에서 모델 검색' value='"+ckQuery.replace(/'/g,"&#39;")+"'></div>"+
     "<div class='dm-tbl-wrap'><table class='dm-tbl'><thead><tr>"+
       "<th data-key='model' class='th-sort'>모델<span class='sar' id='ck-sar-model'></span></th>"+
       "<th data-key='cb' class='th-sort'>캐시백<span class='sar' id='ck-sar-cb'></span></th>"+
@@ -2323,7 +2349,7 @@ function ckRenderModel(){
 }
 function ckRenderRows(c){
   var q=ckQuery.trim().toLowerCase();
-  var arr=c.models.filter(function(m){ return !q || m.model.toLowerCase().indexOf(q)>=0; });
+  var arr=c.models.filter(function(m){ return !q || mqHit(m.model,q); });
   arr=arr.slice();
   arr.sort(function(a,b){
     if(ckSort.key==="cb"){ var va=(a.cb==null?-1:a.cb), vb=(b.cb==null?-1:b.cb); return (va-vb)*ckSort.dir || a.model.localeCompare(b.model); }
@@ -2407,7 +2433,7 @@ function sspRenderModel(){
   if(!cat){ p.innerHTML="<div class='dm-empty'>품목 정보를 찾을 수 없습니다.</div>"; return; }
   var list=M.items[cat];
   p.innerHTML="<div class='dm-mh'><span class='t'>"+cat+"</span><span class='badge'>"+list.length+"개 모델</span></div>"+
-    "<div class='dm-search'><input type='search' id='sspSearch' placeholder='모델코드 검색' value='"+sspQuery.replace(/'/g,"&#39;")+"'></div>"+
+    "<div class='dm-search'><input type='search' id='sspSearch' placeholder='이 품목 안에서 모델 검색' value='"+sspQuery.replace(/'/g,"&#39;")+"'></div>"+
     "<div class='dm-tbl-wrap'><table class='dm-tbl'><thead><tr>"+
       "<th data-key='model' class='th-sort'>모델<span class='sar'></span></th>"+
       "<th data-key='cb' class='th-sort'>캐시백<span class='sar'></span></th>"+
@@ -2420,7 +2446,7 @@ function sspRenderModel(){
 }
 function sspRenderRows(cat,list){
   var q=sspQuery.trim().toLowerCase();
-  var arr=list.filter(function(m){ return !q || m.model.toLowerCase().indexOf(q)>=0; }).slice();
+  var arr=list.filter(function(m){ return !q || mqHit(m.model,q); }).slice();
   arr.sort(function(a,b){
     if(sspSort.key==="cb") return ((a.cb||0)-(b.cb||0))*sspSort.dir || a.model.localeCompare(b.model);
     return a.model.localeCompare(b.model,'ko')*sspSort.dir;
@@ -2629,7 +2655,7 @@ function dmRenderModel(){
       "<div class='dm-mb'>"+grp+"</div>"+diffHtml+
       "<button type='button' id='dmToggle' class='dm-toggle'>모델별 상세조회 <b>"+_det.length+"</b>개"+_vt+" <span class='chev'>"+(dmOpen?'▲':'▼')+"</span></button>"+
       "<div id='dmDetail' style='display:"+(dmOpen?'block':'none')+"'>"+
-        "<div class='dm-search'><input type='search' id='dmSearch' placeholder='모델코드 검색 (예: OLED65, QNED)' value='"+dmQuery.replace(/'/g,"&#39;")+"'></div>"+
+        "<div class='dm-search'><input type='search' id='dmSearch' placeholder='이 품목 안에서 모델 검색 (예: OLED65, N96*)' value='"+dmQuery.replace(/'/g,"&#39;")+"'></div>"+
         "<div class='dm-tbl-wrap'><table class='dm-tbl'><thead><tr>"+
           "<th data-key='gubun' class='th-sort'>구분<span class='sar' id='dm-sar-gubun'></span></th>"+
           "<th data-key='model' class='th-sort'>모델<span class='sar' id='dm-sar-model'></span></th>"+
@@ -2648,7 +2674,7 @@ function dmRenderModel(){
 }
 function dmRenderRows(it){
   var q=dmQuery.trim().toLowerCase();
-  var list=dmVerDetail(DAPUM_DATA[CUR_MONTH],it).filter(function(r){ return !q || r.model.toLowerCase().indexOf(q)>=0 || r.gubun.toLowerCase().indexOf(q)>=0; });
+  var list=dmVerDetail(DAPUM_DATA[CUR_MONTH],it).filter(function(r){ return !q || mqHit(r.model,q) || mqHit(r.gubun,q); });
   list.sort(function(a,b){ var va=a[dmSort.key]||"", vb=b[dmSort.key]||""; return va.localeCompare(vb,'ko')*dmSort.dir; });
   var tb=$("#dmTbody");
   tb.innerHTML = list.length ? list.map(function(r){return "<tr><td class='td-gubun'>"+r.gubun+"</td><td class='td-model'>"+r.model+crossBadges(r.model,'dapum')+"</td></tr>";}).join("") : "<tr><td colspan='2' class='dm-empty'>검색 결과가 없습니다.</td></tr>";
@@ -3137,6 +3163,7 @@ function go(view, filterCode){
   const _from=currentPromo;
   window.scrollTo(0,0);
   const hd=document.querySelector("header");
+  if(view!=="home") hd.classList.remove("lg","ss","ck");
   if(view==="home"){
     currentPromo=null;
     hd.classList.remove("lg","ss");
@@ -3253,6 +3280,7 @@ function go(view, filterCode){
     showScopeBadge();
   }
   syncStoreResetBtn();
+  pmSync();   /* ★261245 */
   if(view==="home" && _from) pclMode="";   /* ★261240 판촉 상세에서 돌아오면 조회 영역은 접힌 상태 */
   pclSync();
 }
@@ -3413,9 +3441,9 @@ function initHome(){
     if(mfI) mfI.focus();
   };
   if(mfI){
-    mfI.onkeydown=(e)=>{ if(e.key==="Enter"){ mfSearch(); if((mfI.value||"").trim().length>=2) pclOpen("model"); } };
+    mfI.onkeydown=(e)=>{ if(e.key==="Enter"){ mfSearch(); if(mqLen(mfI.value)>=2) pclOpen("model"); } };
     mfI.oninput=()=>{
-      if((mfI.value||"").trim().length>=2){ mfSearch(); pclOpen("model"); }
+      if(mqLen(mfI.value)>=2){ mfSearch(); pclOpen("model"); }
       else { $("#mfResult").innerHTML=""; $("#mfCount").textContent="–"; $("#mfHint").textContent=""; $("#mfPrompt").style.display=""; }
     };
   }
@@ -3653,12 +3681,15 @@ function mfExamples(){
     });
   });
 }
-function mfSearch(){
-  var q=($("#mfInput").value||"").trim().toUpperCase();
-  var multi=0;
-  var res=$("#mfResult"), cnt=$("#mfCount"), hint=$("#mfHint"), pr=$("#mfPrompt");
-  if(q.length<2 && !multi){ res.innerHTML=""; cnt.textContent="–"; hint.textContent=""; pr.style.display=""; return; }
-  pr.style.display="none";
+/* ★261245 모델 검색어: "*"는 아무 글자나 뜻함 (N96* = N96, N96*-S = N96…-S). 대소문자 구분 없음 */
+function mqParts(q){ return String(q||"").toUpperCase().trim().split("*").map(function(x){return x.trim();}).filter(Boolean); }
+function mqLen(q){ return mqParts(q).join("").length; }
+function mqHit(m,q){
+  var s=String(m||"").toUpperCase(), at=0;
+  return mqParts(q).every(function(p){ var i=s.indexOf(p,at); if(i<0) return false; at=i+p.length; return true; });
+}
+/* 모델 찾기 — 첫 화면 모델 조회와 판촉 안 모델 조회 공용. loWk = 랜드온리 조회 주차(선택) */
+function mfFind(q, loWk, inPromo){
   var mk=CUR_MONTH;
 
   // 모델별 상세정보 수집 (판촉키 -> {item, extra})
@@ -3666,7 +3697,9 @@ function mfSearch(){
   function put(model, key, item, extra){
     var m=normModel(model); if(!m) return;
     if(!det[m]) det[m]={};
-    if(!det[m][key]) det[m][key]={item:item, extra:extra||""};
+    var d0=det[m][key]; extra=extra||"";
+    if(!d0) det[m][key]={item:item, extra:extra};
+    else if(d0.item!==item){ d0.more=d0.more||[]; if(!d0.more.some(function(o){return o.item===item;})) d0.more.push({item:item, extra:extra}); }
   }
   if(typeof DAPUM_DATA!=="undefined" && DAPUM_DATA[mk]){
     var _dmD2=DAPUM_DATA[mk];
@@ -3692,7 +3725,7 @@ function mfSearch(){
     if(S.model){ sspAllModels(S.model).forEach(function(x){ put(x.model,"ss_model",x.cat,sspMoney(x.cb)); }); }
   }
   if(typeof LO_DATA!=="undefined" && LO_DATA[mk] && LO_DATA[mk].weeks){
-    var LW=LO_DATA[mk].weeks, wk=(typeof loPickWeek==="function")?loPickWeek(mk):Object.keys(LW)[0];
+    var LW=LO_DATA[mk].weeks, wk=(loWk&&LW[loWk])?loWk:((typeof loPickWeek==="function")?loPickWeek(mk):Object.keys(LW)[0]);
     [["lo_lg","lg"],["lo_ss","ss"]].forEach(function(c){
       var B=LW[wk]&&LW[wk].brands[c[1]]; if(!B) return;
       ["big","small"].forEach(function(g){
@@ -3711,15 +3744,18 @@ function mfSearch(){
       put(x.model,"cuckoo_addon",x.cat,x.cb!=null?ckMoney(x.cb):"");
     });
   }
+  if(inPromo && GUDOK_DATA[mk] && GUDOK_DATA[mk].items){
+    ["대물","소물"].forEach(function(g){ (GUDOK_DATA[mk].items[g]||[]).forEach(function(it){ (it.detail||[]).forEach(function(x){ put(x.model,"gudok",g+" "+it.nm,""); }); }); });
+  }
   wbAll(mk).forEach(function(x){ put(x.model,"wbaby",x.item,x.extra); });
-  var _sib=(mk<"2027-01");   /* 같은 SET의 다른 구성품(형제) 연계는 26.12월까지만 */
+  var _sib=(mk<"2027-01" && !inPromo);   /* 같은 SET의 다른 구성품(형제) 연계는 26.12월까지만 */
   /* ★261233 구성품만 대상으로 등록된 SET모델도 검색 (예: FH25EAX = FH25EA + 미니워시). 27.1월부터 */
   var viaSet={};
-  if(mk>="2027-01" && SETMAP){
+  if((mk>="2027-01" || inPromo) && SETMAP){
     var addQ=[];
     [SETMAP.p2c||{}, SETMAP.x||{}].forEach(function(mp){
       Object.keys(mp).forEach(function(pp){
-        var p=normModel(pp); if(p.indexOf(q)<0) return;
+        var p=normModel(pp); if(!mqHit(p,q)) return;
         mp[pp].forEach(function(cc){
           var c=normModel(cc), dc=det[c]; if(!dc || c===p) return;
           Object.keys(dc).forEach(function(k){ var _so=k==='ss_smart'&&(((SS_DATA[mk]||{}).smart||{}).setOnly||{})[c]; if(_so&&_so.indexOf(p)<0) return; addQ.push([p,k,dc[k].item,(dc[k].extra?dc[k].extra+" · ":"")+"구성품 "+c+" 기준"]); });
@@ -3728,13 +3764,13 @@ function mfSearch(){
     });
     /* ★261234 구독 전용 코드(-S): 기본 모델 기준으로 표시 */
     Object.keys(SETMAP.s||{}).forEach(function(v){
-      if(v.indexOf(q)<0) return;
+      if(!mqHit(v,q)) return;
       var bs=SETMAP.s[v], dc=det[normModel(bs)]||{};
       Object.keys(dc).forEach(function(k){ addQ.push([v,k,dc[k].item,(dc[k].extra?dc[k].extra+" · ":"")+"구독 코드("+bs+" 기준)"]); });
     });
     /* ★261234 구성품 검색: 대상이 SET모델로만 지정된 판촉은 근거 SET을 함께 표시 */
     Object.keys(SETMAP.c2p||{}).forEach(function(cc){
-      var c=normModel(cc); if(!det[c] || c.indexOf(q)<0) return;
+      var c=normModel(cc); if(!det[c] || !mqHit(c,q)) return;
       var by={};
       SETMAP.c2p[cc].forEach(function(pp){ var p=normModel(pp), dp=det[p]; if(!dp || p===c) return;
         Object.keys(dp).forEach(function(k){ (by[k]=by[k]||[]).push(p); }); });
@@ -3759,12 +3795,20 @@ function mfSearch(){
     }
     Object.keys(det[m]).forEach(function(k){ keySet[k]=1; });
     var keys=Object.keys(keySet);
-    if(multi && keys.length<multi) return;
-    if(q.length>=2 && m.indexOf(q)<0) return;
+    if(q.length>=2 && !mqHit(m,q)) return;
     rows.push({model:m, keys:keys, det:det[m]});
   });
   rows.sort(function(a,b){ return b.keys.length-a.keys.length || a.model.localeCompare(b.model); });
 
+  return rows;
+}
+function mfSearch(){
+  var q=($("#mfInput").value||"").trim().toUpperCase();
+  var multi=0;
+  var res=$("#mfResult"), cnt=$("#mfCount"), hint=$("#mfHint"), pr=$("#mfPrompt");
+  if(mqLen(q)<2 && !multi){ res.innerHTML=""; cnt.textContent="–"; hint.textContent=""; pr.style.display=""; return; }
+  pr.style.display="none";
+  var mk=CUR_MONTH, rows=mfFind(q);
   cnt.textContent=rows.length;
   var tags=[];
   if(q.length>=2) tags.push('"'+q+'"');
@@ -3775,6 +3819,48 @@ function mfSearch(){
   MF_ROWS=rows; MF_Q=q;
   mfRenderTable("#mfResult", MF_ROWS, mfSort, q, function(s){ mfSort=s; });
 }
+
+/* ★261245 판촉 상세 안 모델 조회 — 모델 목록이 있는 판촉에만 표시 */
+var pmKey=null, pmCarry="";
+function pmSync(){
+  var el=$("#pmSec"), k=currentPromo; if(!el) return;
+  var has=false, idx=k?buildModelIndex():{};
+  if(k) for(var m in idx){ if(idx[m].indexOf(k)>=0){ has=true; break; } }
+  el.style.display=has?"":"none";
+  el.className=PROMO_BRAND[k]||"lg";
+  if(pmKey!==k || pmCarry){ $("#pmInput").value=pmCarry; }
+  pmKey=k; pmCarry="";
+  pmRender();
+}
+function pmRender(){
+  var box=$("#pmResult"), k=currentPromo, raw=($("#pmInput").value||"").trim().toUpperCase();
+  if(!k || mqLen(raw)<2){ box.innerHTML=""; return; }
+  var isLo=(k==="lo_lg"||k==="lo_ss"), wk=isLo?loWeek:null;
+  var all=mfFind(raw, wk, true);
+  var mine=all.filter(function(x){ return x.det[k]; });
+  var nm=PROMO_SHORT[k]||k;
+  mine.sort(function(a,b){ return a.model.localeCompare(b.model); });
+  function badges(x){ return x.keys.filter(function(y){return y!==k;}).map(function(y){
+    return "<span class='xb "+(PROMO_BRAND[y]||"lg")+" clickable' data-key='"+y+"'>"+(PROMO_SHORT[y]||y)+"</span>"; }).join(""); }
+  function table(list, own){
+    return "<div class='pm-scroll'><table class='pm-tbl'><thead><tr><th>모델</th>"+(own?"<th>품목 · 혜택</th>":"")+"<th>"+(own?"함께 걸린 판촉":"대상 판촉")+"</th></tr></thead><tbody>"+
+      list.map(function(x){
+        var d=x.det[k], info=!d?"":[d].concat(d.more||[]).map(function(o){return "<div>"+escHtml(o.item)+(o.extra?" <span class='ex'>"+o.extra.replace(/\d+(\.\d+)?만원?P?/g,"<b>$&</b>")+"</span>":"")+"</div>";}).join("");
+        return "<tr><td class='pm-m'>"+hlq(x.model,raw).replace(/\.(?=[A-Z<]+)/,"<wbr>.")+"</td>"+(own?"<td class='pm-i'>"+info+"</td>":"")+"<td class='pm-b'>"+(badges(x)||"–")+"</td></tr>";
+      }).join("")+"</tbody></table></div>";
+  }
+  var L=100, h;
+  if(mine.length){
+    h="<div class='pm-sum'>"+nm+" 대상 <b>"+mine.length+"</b>개"+(isLo&&LO_DATA[CUR_MONTH].weeks[wk]?" ("+LO_DATA[CUR_MONTH].weeks[wk].label+")":"")+(mine.length>L?" · 앞의 "+L+"개만 표시":"")+"</div>"+table(mine.slice(0,L),true);
+  } else {
+    h="<div class='pm-none'>"+escHtml(raw)+" — "+nm+" 대상 모델이 아닙니다.</div>";
+    if(all.length) h+="<div class='pm-sum'>다른 판촉 대상 <b>"+all.length+"</b>개"+(all.length>10?" · 앞의 10개만 표시":"")+"</div>"+table(all.slice(0,10),false);
+  }
+  box.innerHTML=h;
+  box.querySelectorAll(".xb.clickable").forEach(function(e){ e.onclick=function(){ pmCarry=raw; go(this.getAttribute("data-key")); }; });
+}
+document.addEventListener("input",function(e){ if(e.target.id==="pmInput") pmRender(); });
+document.addEventListener("click",function(e){ if(e.target.id==="pmClear"){ $("#pmInput").value=""; pmRender(); $("#pmInput").focus(); } });
 
 /* 정렬 상태 */
 var MF_ROWS=[], MF_Q="", mfSort={key:"n", dir:-1};
@@ -3833,6 +3919,7 @@ function mfRenderTable(sel, rows, sortState, q, onSort){
 }
 
 function hlq(s,q){
+  q=mqParts(q)[0]||""; if(!q) return s;
   var i=s.toUpperCase().indexOf(q);
   if(i<0) return s;
   return s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length);
