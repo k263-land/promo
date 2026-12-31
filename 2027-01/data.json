@@ -220,8 +220,8 @@
     ],
     "cbTitle": "판촉 내용 — 700만 이상 구매 시 금액대별 캐시백",
     "cbNote": "삼성 품목 中 <b style='color:var(--lg-red)'>2품목 이상 구매 필수</b> (1품목만으로 700만 이상이어도 지급 불가)",
-    "exclude": "<span class='hl'>확인 중 — 확정되면 안내</span>",
-    "excludeSub": "※ 구독 금액 합산 여부 포함 · 확정 전에는 <b>판매 전 상품기획그룹에 확인</b>",
+    "exclude": "<span style='font-size:clamp(12px,3.35vw,14px);letter-spacing:-.02em'><span class='hl' style='white-space:nowrap'>AV(사운드바)</span> · <span class='hl' style='white-space:nowrap'>하만(JBL 등)</span> · <span class='hl' style='white-space:nowrap'>모니터</span> · <span class='hl' style='white-space:nowrap'>신발관리기</span> · <span class='hl' style='white-space:nowrap'>정수기</span></span>",
+    "excludeSub": "※ 위 품목 금액은 <b>빼고</b> 700만 이상이어야 지급<br>※ 구독 금액 합산 여부 <b>확인 중</b> — 판매 전 상품기획그룹 확인",
     "cardTags": [
      "삼성",
      "롯데",
@@ -275,7 +275,9 @@
      "동일 고객번호 지급제외",
      "특판성 의심 전표 지급제외"
     ],
-    "payRule": "bundle2"
+    "payRule": "bundle2",
+    "excludeStrong": true,
+    "excludeFs": 14
    }
   },
   "data": {
@@ -6773,7 +6775,13 @@
     "배송지 <b>2개 이하</b> 판매건 검증",
     "제품판매 1월 / 인도 1~4월 — <b>27.5월 이후 인도건 소급 불가</b>"
    ],
-   "payRule": "bundle2"
+   "payRule": "bundle2",
+   "exNotice": [
+    "⚠ 27.1월부터 청소기 대상품목 제외",
+    "로봇·스틱 청소기 전 모델 캐시백 지급 불가",
+    "※ <b>3품목 수에도 포함되지 않음</b> (12월 대상 8개 모델 포함)"
+   ],
+   "gridNotice": "🚫 청소기 제외 (27.1월부터) — 아래 품목만 대상"
   }
  },
  "lo": {

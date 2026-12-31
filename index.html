@@ -1066,7 +1066,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261238";
+const APP_VER = "261239";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -2349,10 +2349,12 @@ function renderSSModel(){
       "<div class='kv'><div class='k'>적용 기간</div><div class='v'>"+M.period+"</div><div class='sub'>"+(M.scopeLabel||"전 지점")+" · 월간 운영</div></div>"+
       "<div class='kv'><div class='k'>대상 범위</div><div class='v'>"+Object.keys(M.items).length+"개 품목군 <span class='hl'>("+M.count+"종)</span></div></div>"+
       "<div class='kv'><div class='k'>적용 카드 — "+(M.cardTags||[]).length+"대 카드</div><div class='v'>"+cardOn+cardOff+"</div><div class='sub'>"+(M.cardSub||"")+"</div></div>"+
+      (M.exNotice?"<div class='kv' style='border:2px solid var(--lg-red);background:#FDEEEE'><div class='k' style='color:var(--lg-red);font-size:14px'>"+M.exNotice[0]+"</div><div class='v' style='font-size:14px;line-height:1.7;color:var(--lg-red)'>"+M.exNotice[1]+"</div><div class='sub'>"+M.exNotice[2]+"</div></div>":"")+   /* ★261239 제외 품목 강조(데이터에 있는 월만) */
     "</div></section>"+
   (M.payRule==='bundle2' ? "<section><div class='sec-h'><span class='no'>02</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div><div class='card'><div class='deliver-head' style='font-size:14.5px;font-weight:700;margin-bottom:14px'>"+_bi.deliverHead+"</div><div class='flow'>"+_bflow+"</div><div class='flow-note'>"+_bi.flowNote+"</div>"+ssBundleTable(mk)+"</div></section>" : "")+
   "<section><div class='sec-h'><span class='no'>"+(M.payRule==='bundle2'?"03":"02")+"</span><h2>지급 조건 주의사항</h2></div><div class='card'><ol class='caut'>"+caut+"</ol></div></section>"+
   "<section><div class='sec-h'><span class='no'>"+(M.payRule==='bundle2'?"04":"03")+"</span><h2>대상 품목 · 모델 조회</h2><small>품목 선택 시 모델·캐시백 표시</small></div>"+
+    (M.gridNotice?"<div style='font-size:13.5px;font-weight:800;color:var(--lg-red);margin:-2px 0 10px'>"+M.gridNotice+"</div>":"")+
     "<div class='dm-igrid' id='sspItemGrid'></div><div class='dm-mpanel' id='sspModelPanel'></div></section>";
 
   sspRenderItems();
@@ -4186,8 +4188,8 @@ function renderPromo(p, filterCode){
     <div class="sec-h"><span class="no">02</span><h2>제외 품목 · 적용 카드</h2></div>
     <div class="grid2">
       <div class="kv"${P.excludeStrong?' style="border:2px solid var(--lg-red);background:#FDEEEE"':''}>
-        <div class="k"${P.excludeStrong?' style="color:var(--lg-red);font-size:15px"':''}>${P.excludeStrong?'⚠ 판촉 제외 품목 — 금액 합산 불가':'판촉 제외 품목'}</div>
-        <div class="v"${P.excludeStrong?' style="font-size:16px;line-height:1.7"':''}>${P.exclude}</div>
+        <div class="k"${P.excludeStrong?' style="color:var(--lg-red);font-size:'+(P.excludeFs||15)+'px"':''}>${P.excludeStrong?'⚠ 판촉 제외 품목 — 금액 합산 불가':'판촉 제외 품목'}</div>
+        <div class="v"${P.excludeStrong?' style="font-size:'+(P.excludeFs||16)+'px;line-height:1.7"':''}>${P.exclude}</div>
         <div class="sub">${P.excludeSub}</div>
       </div>
       <div class="kv">
