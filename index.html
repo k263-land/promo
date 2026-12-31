@@ -1066,7 +1066,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261240";
+const APP_VER = "261241";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1235,7 +1235,7 @@ function showVersionBlock(msg, downloadUrl){
    호출될 수 있으므로 통과 시(정상) 아무 것도 건드리지 않는다 — 조회 중이던 화면 유지. */
 async function checkVersionGate(isBoot){
   try{
-    var metaRes = await fetch(GITHUB_BASE + "meta.json" + _bust(), {cache:"no-store"});
+    var metaRes = await fetchData("meta.json");
     if(!metaRes.ok) return false;
     var meta = await metaRes.json();
     META = meta;
@@ -1340,18 +1340,24 @@ function buildAliasS(){
 }
 
 function _bust(){ return "?v=" + Date.now(); }
+/* ★261241 자료(json)는 화면과 같은 배포 주소에서 읽음 → 화면만 새것이고 자료는 옛것(raw 5분 캐시)인 상태 방지. 실패 때만 raw */
+const PAGES_BASE = "https://k263-land.github.io/promo/";
+async function fetchData(f){
+  try{ const r = await fetch(PAGES_BASE + f + _bust(), {cache:"no-store"}); if(r.ok) return r; }catch(e){}
+  return fetch(GITHUB_BASE + f + _bust(), {cache:"no-store"});
+}
 
 async function loadSetmap(){
   if(_SETMAP_LOADED) return;
   try{
-    var r = await fetch(GITHUB_BASE + "setmap.json" + _bust(), {cache:"no-store"});
+    var r = await fetchData("setmap.json");
     if(r.ok){ SETMAP = await r.json(); _SETMAP_LOADED = true; buildAliasS(); }
   }catch(e){ /* SET연동은 없어도 기본동작 유지 */ }
 }
 
 async function loadMonthData(mk){
   if(_MONTH_CACHE[mk]) return true;
-  var r = await fetch(GITHUB_BASE + mk + "/data.json" + _bust(), {cache:"no-store"});
+  var r = await fetchData(mk + "/data.json");
   if(!r.ok) throw new Error(mk + " 데이터 접근 실패 (" + r.status + ")");
   var d = await r.json();
   MONTHS_DATA[mk] = d.months || {};
@@ -2638,14 +2644,14 @@ async function loadRemoteData(){
     // ② 보유 월 목록 (manifest.json)
     var months = null;
     try{
-      var mfRes = await fetch(GITHUB_BASE + "manifest.json" + _bust(), {cache:"no-store"});
+      var mfRes = await fetchData("manifest.json");
       if(mfRes.ok){ var mf = await mfRes.json(); months = mf.months; }
     }catch(e){}
     if(!months || !months.length) months = ["2026-11","2026-10","2026-09"];
     MONTHS = months.slice(); // 최신순 가정
     // ③ 지점 마스터 + 본부매핑 (없어도 동작하되, 코드게이트 정확도가 떨어짐)
     try{
-      var smRes = await fetch(GITHUB_BASE + "store_master.json" + _bust(), {cache:"no-store"});
+      var smRes = await fetchData("store_master.json");
       if(smRes.ok){
         var sm = await smRes.json();
         STORE_MASTER = sm.stores || {};
@@ -2993,7 +2999,7 @@ function showGate(){
       (async()=>{
         let meta=null;
         try{
-          const r=await fetch(GITHUB_BASE+"meta.json"+_bust(),{cache:"no-store"});
+          const r=await fetchData("meta.json");
           if(r.ok) meta=await r.json();
         }catch(e){ /* 조회 실패 시 기본 문구로 대체 */ }
         const msg=(meta && meta.message) || "수정사항이 반영된 <b>신규 버전 확인 바랍니다.</b><br>(상품기획그룹 문의)";
