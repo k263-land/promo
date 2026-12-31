@@ -746,6 +746,16 @@ body.m .rt-chg .rt-bd2{font-size:12px}
 body.m .rt-chg .rt-bd2 i{display:block;font-style:normal}
 
 /* 3카드 (진입조건 / 일시불 / 구독) */
+/* ★261242 긍정 변경(혜택 상향·대상 포함) = 파랑 계열 */
+.rt-chg.rt-up{background:#EEF3FF;border-color:#B9C8F2}
+.rt-chg.rt-up .rt-bd{background:var(--ss-blue)}
+.rt-chg.rt-up .rt-bd2 b{color:var(--ss-blue)}
+.rt-g3c.rt-sub.rt-up{border:2px solid var(--ss-blue);background:#EEF3FF}
+.rt-g3c.rt-sub.rt-up .rt-g3v{color:var(--ss-blue)}
+.rt-upb{display:inline-block;margin-left:8px;background:var(--ss-blue);color:#fff;font-size:12px;font-weight:800;letter-spacing:0;border-radius:6px;padding:4px 8px;vertical-align:middle;white-space:nowrap}
+body.m .rt-upb{font-size:10.5px;margin-left:6px;padding:3px 6px}
+.good-note{margin-top:12px;border:2px solid var(--ss-blue);background:#EEF3FF;color:var(--ss-blue);border-radius:11px;padding:11px 16px;font-size:14px;font-weight:800;line-height:1.5}
+body.m .good-note{font-size:12.5px;padding:10px 12px}
 .rt-g3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px;margin-bottom:14px}
 .rt-g3c{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px}
 .rt-g3c.rt-gate{background:#F7F8FA}
@@ -1066,7 +1076,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261241";
+const APP_VER = "261242";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -4078,7 +4088,7 @@ function buildRateSection(P){
   var R = P.rate || {};
   // 변경주의 배너
   var chg = R.chgText
-    ? "<div class='rt-chg'>"+(R.chgBadge?"<span class='rt-bd'>"+R.chgBadge+"</span>":"")+
+    ? "<div class='rt-chg"+(R.chgTone==="up"?" rt-up":"")+"'>"+(R.chgBadge?"<span class='rt-bd'>"+R.chgBadge+"</span>":"")+
       "<div class='rt-bd2'>"+R.chgText+"</div></div>"
     : "";
   // 3카드 (진입조건 + 혜택율)
@@ -4088,8 +4098,8 @@ function buildRateSection(P){
       "<div class='rt-gaterow'><div class='rt-g3v'>"+(E.v||"")+"</div>"+
       (E.s?"<div class='rt-g3s'>"+E.s+"</div>":"")+"</div></div>"+
     (R.rates||[]).map(function(r){
-      return "<div class='rt-g3c"+(r.sub?" rt-sub":"")+"'><div class='rt-g3k'>"+r.k+"</div>"+
-             "<div class='rt-g3v'>"+r.v+"</div>"+
+      return "<div class='rt-g3c"+(r.sub?" rt-sub":"")+(r.up?" rt-up":"")+"'><div class='rt-g3k'>"+r.k+"</div>"+
+             "<div class='rt-g3v'>"+r.v+(r.up?"<span class='rt-upb'>"+r.up+"</span>":"")+"</div>"+
              (r.s?"<div class='rt-g3s'>"+r.s+"</div>":"")+"</div>";
     }).join("")+
   "</div>";
@@ -4214,6 +4224,7 @@ function renderPromo(p, filterCode){
         <div class="sub">${_pSub}</div>
       </div>
     </div>
+    ${P.goodNote?`<div class="good-note">${P.goodNote}</div>`:""}
   </section>
   <section>
     <div class="sec-h"><span class="no">03</span><h2>인도 조건 · 캐시백 지급 스케줄</h2></div>
