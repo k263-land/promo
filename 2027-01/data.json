@@ -13,7 +13,7 @@
     "name": "LG 올스타",
     "title": "'27.1월 <span class='em'>LG 올스타점</span> 판촉",
     "weekly": true,
-    "meta": "운영 <b>주차 단위</b> · 1주차(1/1~1/4) <b>15개점</b> · 구독 <b style='color:#8FB4FF'>5% → 6% 상향</b>",
+    "meta": "운영 <b>주차 단위</b> · 1주차(1/1~1/4) <b>17개점</b> · 구독 <b style='color:#8FB4FF'>5% → 6% 상향</b>",
     "dataFile": "data/allstar.json",
     "cbTitle": "판촉 내용 — 700만 이상 구매 시 판매금액 정률 캐시백",
     "cbNote": "",
@@ -601,6 +601,24 @@
      "region": "중부",
      "store": "커넥트현대청주점",
      "code": "302510",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "중부",
+     "store": "분평점",
+     "code": "300300",
+     "start": "2027-01-01",
+     "end": "2027-01-04",
+     "note": "확정"
+    },
+    {
+     "week": 1,
+     "region": "중부",
+     "store": "쌍용점",
+     "code": "300090",
      "start": "2027-01-01",
      "end": "2027-01-04",
      "note": "확정"
