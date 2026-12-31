@@ -1082,7 +1082,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261243";
+const APP_VER = "261244";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -1951,7 +1951,12 @@ function dmFieldNotice(D){
   return "<div class='warn-box dm-fnotice' style='margin-top:10px;border-left-color:var(--lg-red);background:#FDEEEE'>"+
     n.map(function(t,i){ return "<div style='"+(i?"":"font-size:14px;margin-bottom:2px;color:var(--lg-red)")+"'>"+t+"</div>"; }).join("")+"</div>";
 }
-function dmGuganAll(D){ return dmGuganAll0(D)+dmFieldNotice(D); }
+/* ★261244 혜택 상향 안내(D.goodNotice[]) — 파랑 */
+function dmGoodNotice(D){
+  var n=D.goodNotice; if(!n||!n.length) return "";
+  return "<div class='good-note' style='margin:0 0 14px'>"+n.map(function(t,i){ return "<div"+(i?" style='font-size:13px;font-weight:600;margin-top:2px'":"")+">"+t+"</div>"; }).join("")+"</div>";
+}
+function dmGuganAll(D){ return dmGoodNotice(D)+dmGuganAll0(D)+dmFieldNotice(D); }
 function dmGuganAll0(D){
   var periods=D.periods;
   if(periods.length===1 || D.ganSame){
