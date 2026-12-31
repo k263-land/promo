@@ -850,6 +850,105 @@ table.dm-tbl td.td-mg{font-size:12.5px;color:var(--ink-2);font-weight:600;min-wi
 body.m .ss-lt-head{font-size:12.5px}
 body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
 
+
+/* ══════════ ★261238 PC 배치 — 좌측 조회 패널(지점·모델) + 우측 판촉. @media screen 이라 인쇄·모바일은 기존 그대로 ══════════ */
+.pcl-tg,.pcl-hint{display:none}
+@media screen{
+body.pcl header{padding:12px 24px 12px}
+body.pcl header .hd{max-width:1560px}
+body.pcl header h1{font-size:23px;margin:4px 0 2px}
+body.pcl header .hd-meta{margin-top:3px}
+body.pcl .wrap{max-width:1608px;padding:0 24px 40px;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;align-items:start}
+body.pcl.pcl-open .wrap{grid-template-columns:minmax(0,1fr) 270px}
+body.pcl #view-home{display:contents}
+body.pcl #pcSide{grid-column:1;grid-row:1 / span 3;min-width:0}
+body.pcl:not(.pcl-open) #pcSide{position:sticky;top:var(--hdh,110px);max-height:calc(100vh - var(--hdh,110px));overflow-y:auto;padding-bottom:16px;scrollbar-width:thin}
+body.pcl #homeCards{grid-column:2;grid-row:1;min-width:0}
+body.pcl.pcl-open #homeCards{position:sticky;top:var(--hdh,110px);max-height:calc(100vh - var(--hdh,110px));overflow-y:auto;padding-bottom:16px;scrollbar-width:thin}
+body.pcl footer{grid-column:2;grid-row:3;min-width:0}
+body.pcl.pcl-open footer{display:none}
+body.pcl section{margin-top:22px}
+body.pcl #homeCards>.sec-h .no,body.pcl #pcSide .sec-h .no{display:none}
+body.pcl #pcSide{display:flex;flex-direction:column}
+body.pcl #pcSide>section{flex-shrink:0}
+body.pcl #pcSide #mfSec{order:1;margin-top:22px}
+body.pcl #pcSide #stSec{order:2;margin-top:18px}
+body.pcl #pcSide .sec-h{align-items:center;margin-bottom:8px}
+body.pcl #pcSide .sec-h h2{font-size:16px;white-space:nowrap}
+body.pcl:not(.pcl-open) #pcSide .sec-h small{display:none}
+body.pcl #pcSide .finder{padding:16px 14px}
+body.pcl .pcl-tg{display:inline-flex;margin-left:auto;align-items:center;border:1.5px solid var(--lg-red);background:#fff;color:var(--lg-red);border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+body.pcl .pcl-tg:hover{background:#F7E9EE}
+body.pcl .pcl-tg.on{background:var(--lg-red);color:#fff}
+/* 접힌 상태(좌측 좁은 패널): 입력만, 결과는 펼쳤을 때 */
+body.pcl:not(.pcl-open) .controls.home-ctl{grid-template-columns:1fr 1fr;gap:8px}
+body.pcl:not(.pcl-open) .controls.home-ctl #hSearch{grid-column:1 / -1}
+body.pcl:not(.pcl-open) .controls.home-ctl #hSearchBtn{grid-column:1 / -1;height:42px !important}
+body.pcl:not([data-pcl="store"]) #hTable,body.pcl:not([data-pcl="store"]) #hsMore{display:none !important}
+body.pcl:not([data-pcl="store"]) #hTable~.search-prompt{padding:12px 6px;font-size:12.5px}
+body.pcl:not(.pcl-open) #hCards.pcl-few{display:block}
+body.pcl.pcl-open:not([data-pcl="store"]) #hPrompt{display:none !important}
+body.pcl:not([data-pcl="model"]) #mfResult,body.pcl:not([data-pcl="model"]) #mfPaneReco{display:none !important}
+body.pcl:not(.pcl-open) #mfPrompt{padding:12px 6px;font-size:12.5px}
+body.pcl:not(.pcl-open) .mf-tab{font-size:13px;padding:9px 6px}
+body.pcl:not(.pcl-open) .mf-warn{font-size:11px;line-height:1.5}
+body.pcl:not(.pcl-open) #mfInput{min-width:0}
+body.pcl:not(.pcl-open) #pcSide .finder .hs-cap,body.pcl:not(.pcl-open) #pcSide .tbl-scroll{display:none}
+/* 펼친 상태 */
+body.pcl.pcl-open .controls.home-ctl{grid-template-columns:200px 150px minmax(200px,1fr) 110px}
+body.pcl.pcl-open #pcSide .hs-cap,body.pcl.pcl-open #mfResult .hs-cap{max-height:calc(100vh - var(--hdh,110px) - 190px)}
+body.pcl.pcl-open .mf-tabs{max-width:520px}
+/* 좌측 순서: 모델 조회·추천 → 지점별 현황. 펼치지 않은 쪽은 제목 줄만 남김 */
+body.pcl[data-pcl="store"] #mfSec .finder,body.pcl[data-pcl="model"] #stSec .finder{display:none}
+body.pcl[data-pcl="store"] #mfSec .sec-h,body.pcl[data-pcl="model"] #stSec .sec-h{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:0}
+/* 판촉 버튼: 조회를 펼치면 오른쪽 세로 목록 */
+body.pcl.pcl-open .pcard .pd{display:none}
+body.pcl.pcl-open .pcard{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:9px}
+body.pcl.pcl-open .pcard .pn{font-size:13.5px;white-space:nowrap}
+body.pcl.pcl-open .pcard .cnt{margin-top:0;font-size:10.5px;padding:1px 7px;white-space:nowrap}
+body.pcl.pcl-open #homeCards>.sec-h small,body.pcl.pcl-open #homeCards>.sec-h #hFilterTag{display:none !important}
+body.pcl #homeCards>.sec-h h2{white-space:nowrap}
+body.pcl.pcl-open .brand-row{flex-direction:column;gap:6px;margin-bottom:12px}
+body.pcl.pcl-open .brand{font-size:14px;padding:5px;min-width:0}
+body.pcl.pcl-open .promo-grid{display:grid;grid-template-columns:1fr;gap:6px}
+body.pcl.pcl-open .pcard{justify-content:space-between;text-align:left}
+body.pcl:not(.pcl-open) .pcl-hint{display:block;margin-top:14px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;background:#fff;font-size:13px;color:var(--ink-2);line-height:1.7}
+}
+@media screen and (max-width:1279px){
+body.pcl .wrap{grid-template-columns:290px minmax(0,1fr);padding:0 16px 40px;column-gap:16px}
+body.pcl.pcl-open .wrap{grid-template-columns:minmax(0,1fr) 220px}
+}
+/* 폴드 펼친 화면·태블릿(너비 680~1079) */
+@media screen and (max-width:1079px){
+body.pcl header{padding:9px 14px}
+body.pcl header h1{font-size:19px}
+body.pcl header .eyebrow,body.pcl header .hd-left>:first-child:not(h1){display:none}
+body.pcl header .hd{flex-wrap:nowrap;gap:10px}
+body.pcl header .hd-left{flex:1 1 0;min-width:0}
+body.pcl header h1{white-space:nowrap}
+body.pcl header .hd-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+body.pcl header .hd-meta>*{margin-right:10px}
+body.pcl header #monthBar{margin-top:6px !important}
+body.pcl header .hd-actions{flex:0 0 auto;flex-wrap:nowrap;gap:5px;width:auto}
+body.pcl header .hd-actions .btn{padding:7px 8px;font-size:11.5px;white-space:nowrap}
+body.pcl:not(.pcl-open) #hPrompt,body.pcl:not(.pcl-open) #mfPrompt,body.pcl:not(.pcl-open) #mfEg{display:none !important}
+body.pcl:not(.pcl-open) #mfBtn{padding:0 8px;min-width:0;width:auto;font-size:12px}
+body.pcl:not(.pcl-open) #mfInput{padding-left:8px;padding-right:22px;font-size:13px}
+body.pcl .wrap{grid-template-columns:clamp(216px,27vw,280px) minmax(0,1fr);padding:0 12px 32px;column-gap:12px}
+body.pcl.pcl-open .wrap{grid-template-columns:minmax(0,1fr) 136px}
+body.pcl section,body.pcl #pcSide #mfSec{margin-top:14px}
+body.pcl #pcSide .sec-h h2{font-size:14.5px}
+body.pcl.pcl-open #pcSide .sec-h small{display:none}
+body.pcl .pcl-tg{padding:5px 8px;font-size:11.5px}
+body.pcl #pcSide .finder{padding:12px 10px}
+body.pcl .controls.home-ctl select,body.pcl .controls.home-ctl input{padding-left:8px;padding-right:8px;font-size:13px}
+body.pcl .promo-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+body.pcl.pcl-open .controls.home-ctl{grid-template-columns:110px 96px minmax(0,1fr) 74px;gap:8px}
+body.pcl.pcl-open .controls.home-ctl #hSearch,body.pcl.pcl-open .controls.home-ctl #hSearchBtn{grid-column:auto}
+body.pcl.pcl-open .pcard{padding:7px 9px}
+body.pcl.pcl-open .pcard .pn{font-size:12.5px}
+body.pcl.pcl-open .pcard .cnt{display:none}
+}
 </style>
 </head>
 <body>
@@ -876,13 +975,15 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
 <!-- ═══════════ HOME ═══════════ -->
 <div class="view active" id="view-home">
 
-  <section>
+  <section id="homeCards">
     <div class="sec-h"><span class="no">01</span><h2>판촉 내역</h2><small>해당 판촉 클릭 시 상세현황 이동</small><span id="hFilterTag" style="display:none;margin-left:auto;font-size:11.5px;font-weight:800;color:var(--lg-red);background:#F7E9EE;border-radius:999px;padding:3px 11px">🔍 아래 필터 적용 중 — 지점수 실시간 반영</span></div>
     <div id="promoCardsWrap"></div>
+    <div class="pcl-hint">👆 <b>판촉 버튼</b>을 누르면 해당 판촉의 상세 화면이 열립니다.<br>👈 왼쪽에서 <b>지점</b>이나 <b>모델</b>을 조회하면 결과가 넓게 펼쳐집니다.</div>
   </section>
 
-  <section>
-    <div class="sec-h"><span class="no">02</span><h2>지부·지점별 판촉 현황</h2><small>주차 선택 우선 · 판촉명 클릭 시 상세 이동</small></div>
+  <div id="pcSide">
+  <section id="stSec">
+    <div class="sec-h"><span class="no">02</span><h2>지부·지점별 판촉 현황</h2><small>주차 선택 우선 · 판촉명 클릭 시 상세 이동</small><button type="button" class="pcl-tg" data-m="store"></button></div>
     <div class="finder">
       <div class="controls home-ctl">
         <select id="hSelWeek" aria-label="주차 선택"><option value="0">전체 주차</option></select>
@@ -908,7 +1009,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
   </section>
 
   <section id="mfSec">
-    <div class="sec-h"><span class="no">03</span><h2>모델 조회 · 추천</h2><small>모델코드로 검색하거나, 품목부터 골라 중복 대상 모델을 찾을 수 있습니다</small></div>
+    <div class="sec-h"><span class="no">03</span><h2>모델 조회 · 추천</h2><small>모델코드로 검색하거나, 품목부터 골라 중복 대상 모델을 찾을 수 있습니다</small><button type="button" class="pcl-tg" data-m="model"></button></div>
     <div class="finder">
       <div class="mf-tabs">
         <button type="button" class="mf-tab on" data-tab="search">🔍 모델 검색</button>
@@ -942,6 +1043,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
       </div>
     </div>
   </section>
+  </div>
 
 </div>
 
@@ -964,7 +1066,7 @@ body.m table.dm-tbl td.td-mg{font-size:11.5px;min-width:88px}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261237";
+const APP_VER = "261238";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -978,8 +1080,15 @@ function escHtml(s){ return String(s).replace(/[&<>\"']/g, c=>({"&":"&amp;","<":
 /* ════════════ 화면 모드 (PC/모바일) 자동감지 + 수동전환 ════════════ */
 let VIEW = "pc";
 const isM = () => VIEW === "mobile";
+/* ★261238 폴드 펼친 화면: 안드로이드 휴대폰인데 화면 짧은 변이 600 이상(일반 휴대폰은 가로로 눕혀도 450 안팎) */
+function foldWide(){
+  return /Android.*Mobile/i.test(navigator.userAgent)
+    && Math.min(screen.width,screen.height)>=600 && window.innerWidth>=680;
+}
+function viewKey(){ return foldWide() ? "guideViewModeWide" : "guideViewMode"; }  /* 접은 화면·펼친 화면의 수동 선택은 따로 기억 */
 function detectView(){
-  try{ const saved = localStorage.getItem("guideViewMode"); if(saved==="pc"||saved==="mobile") return saved; }catch(e){}
+  try{ const saved = localStorage.getItem(viewKey()); if(saved==="pc"||saved==="mobile") return saved; }catch(e){}
+  if(foldWide()) return "pc";   /* ★261238 폴드 펼친 화면 = PC 화면 */
   const ua = navigator.userAgent;
   const mobileUA = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua); // 태블릿(iPad/Android tablet)은 PC 취급
   return mobileUA ? "mobile" : "pc";
@@ -990,11 +1099,16 @@ function applyView(){
   if(b) b.textContent = isM() ? "🖥 PC 화면" : "📱 모바일 화면";
 }
 function toggleView(){
-  VIEW = isM() ? "pc" : "mobile";
-  try{ localStorage.setItem("guideViewMode", VIEW); }catch(e){}
+  const v = isM() ? "pc" : "mobile";
+  try{ localStorage.setItem(viewKey(), v); }catch(e){}
+  setView(v);
+}
+function setView(v){
+  VIEW = v;
   applyView();
   if(typeof renderHome==="function" && document.getElementById("hTbody")) renderHome();
-  if(currentPromo && typeof renderPromoTable==="function") renderPromoTable(currentPromo);
+  if(currentPromo && typeof renderPromoTable==="function" && PROMOS[currentPromo] && document.getElementById("pTbody")) renderPromoTable(currentPromo);
+  pclSync();
 }
 VIEW = detectView();
 document.addEventListener("DOMContentLoaded", applyView);
@@ -2950,6 +3064,43 @@ const between = (s,e) => { const sd=new Date(s+"T00:00:00"), ed=new Date(e+"T00:
 const betweenQ = (s,e) => { const sd=new Date(s+"T00:00:00"); sd.setDate(sd.getDate()-1); const ed=new Date(e+"T00:00:00"); return today>=sd && today<=ed; };
 const overlap = (s1,e1,s2,e2) => new Date(s1)<=new Date(e2) && new Date(s2)<=new Date(e1);
 
+/* ════════════ ★261238 PC 배치 (좌측 조회 패널) ════════════
+   pclMode: "" = 판촉 보기(패널 접힘) / "store" = 지점 조회 펼침 / "model" = 모델 조회·추천 펼침
+   판촉 상세 화면, 모바일 화면, 창 너비가 680px 미만일 때는 적용하지 않음(기존 배치) */
+let pclMode = "";
+function pclOn(){ return !currentPromo && !isM() && window.innerWidth>=680; }
+function pclSync(){
+  const b=document.body, on=pclOn(), open=on && !!pclMode;
+  b.classList.toggle("pcl",on);
+  b.classList.toggle("pcl-open",open);
+  if(open) b.dataset.pcl=pclMode; else delete b.dataset.pcl;
+  document.querySelectorAll(".pcl-tg").forEach(t=>{
+    const me=open && t.dataset.m===pclMode;
+    t.classList.toggle("on",me); t.textContent = me ? "◀ 접기" : "펼치기 ▶";
+  });
+  const hc=document.getElementById("hCards");
+  if(hc) hc.classList.toggle("pcl-few", hc.children.length>0 && hc.children.length<=2);
+  const hd=document.querySelector("header");
+  if(on && hd) b.style.setProperty("--hdh", hd.offsetHeight+"px");
+  if(typeof syncStoreResetBtn==="function") syncStoreResetBtn();
+}
+function pclOpen(mode){
+  if(!pclOn() || pclMode===mode) return;
+  pclMode=mode; pclSync(); window.scrollTo(0,0);
+}
+window.addEventListener("resize",()=>{
+  if(!document.getElementById("pcSide")) return;
+  const v=detectView();              /* 폴드를 접고 펼 때 화면 자동 전환 */
+  if(v!==VIEW) setView(v); else pclSync();
+});
+document.addEventListener("click",e=>{
+  if(pclMode==="model" && e.target.closest("#mfBtn")){ pclMode=""; pclSync(); return; }   /* 모델 초기화 → 접기 */
+  const t=e.target.closest(".pcl-tg"); if(!t) return;
+  if(pclMode===t.dataset.m){ pclMode=""; pclSync(); window.scrollTo(0,0); return; }
+  if(t.dataset.m==="store" && !hSearched){ hSearched=true; renderHome(); }
+  pclOpen(t.dataset.m);
+});
+
 /* ── 뷰 전환 ── */
 let currentPromo = null;
 function go(view, filterCode){
@@ -3070,6 +3221,8 @@ function go(view, filterCode){
     showScopeBadge();
   }
   syncStoreResetBtn();
+  if((pclMode==="store" && !hSearched) || (pclMode==="model" && !$("#mfResult").innerHTML && !document.querySelector('.mf-tab.on[data-tab="reco"],.mf-tab.active[data-tab="reco"]'))) pclMode="";
+  pclSync();   /* ★261238 상세에서 돌아오면 펼쳐 둔 조회 결과 유지 */
 }
 
 /* ── HOME: 통합 현황 ── */
@@ -3196,8 +3349,8 @@ function initHome(){
   $("#hSelWeek").onchange=e=>{hState.week=Number(e.target.value);};
   $("#hSelRegion").onchange=e=>{hState.region=e.target.value;};
   $("#hSearch").oninput=e=>{hState.q=e.target.value.trim().toLowerCase();};
-  $("#hSearch").onkeydown=e=>{ if(e.key==="Enter"){ hSearched=true; renderHome(); } };
-  $("#hSearchBtn").onclick=()=>{ hSearched=true; renderHome(); };
+  $("#hSearch").onkeydown=e=>{ if(e.key==="Enter"){ hSearched=true; renderHome(); pclOpen("store"); } };
+  $("#hSearchBtn").onclick=()=>{ hSearched=true; renderHome(); pclOpen("store"); };
   // 모델 통합검색
   // 모델 조회 탭 전환
   if(typeof mfExamples==="function") mfExamples();
@@ -3207,7 +3360,8 @@ function initHome(){
       document.querySelectorAll(".mf-tab").forEach(function(x){ x.classList.toggle("on", x===t); });
       $("#mfPaneSearch").style.display = (tab==="search")?"":"none";
       $("#mfPaneReco").style.display   = (tab==="reco")?"":"none";
-      if(tab==="reco") renderReco();
+      if(tab==="reco"){ renderReco(); pclOpen("model"); }
+      else if(pclMode==="model" && !$("#mfResult").innerHTML){ pclMode=""; pclSync(); }
     };
   });
   const mfB=$("#mfBtn"), mfI=$("#mfInput");
@@ -3218,9 +3372,9 @@ function initHome(){
     if(mfI) mfI.focus();
   };
   if(mfI){
-    mfI.onkeydown=(e)=>{ if(e.key==="Enter") mfSearch(); };
+    mfI.onkeydown=(e)=>{ if(e.key==="Enter"){ mfSearch(); if((mfI.value||"").trim().length>=2) pclOpen("model"); } };
     mfI.oninput=()=>{
-      if((mfI.value||"").trim().length>=2) mfSearch();
+      if((mfI.value||"").trim().length>=2){ mfSearch(); pclOpen("model"); }
       else { $("#mfResult").innerHTML=""; $("#mfCount").textContent="–"; $("#mfHint").textContent=""; $("#mfPrompt").style.display=""; }
     };
   }
@@ -3454,7 +3608,7 @@ function mfExamples(){
   el.querySelectorAll(".mf-egb").forEach(function(b){
     b.addEventListener("click", function(){
       var q=this.getAttribute("data-q");
-      var i=$("#mfInput"); if(i){ i.value=q; mfSearch(); i.focus(); }
+      var i=$("#mfInput"); if(i){ i.value=q; mfSearch(); pclOpen("model"); i.focus(); }
     });
   });
 }
@@ -3802,7 +3956,7 @@ function renderHome(){
     $("#hResHint").textContent="";
     updatePromoCounts([]);
     applyStoreCap(0);
-    syncStoreResetBtn();
+    syncStoreResetBtn(); pclSync();
     return;
   }
   $("#hTable").style.display="";
@@ -3863,7 +4017,7 @@ function renderHome(){
   $("#hResHint").textContent=hState.q?`"${hState.q}" 검색 결과`:"";
   updatePromoCounts(rows);
   applyStoreCap(rows.length);
-  syncStoreResetBtn();
+  syncStoreResetBtn(); pclSync();
 }
 
 /* ── PROMO DETAIL 렌더 ── */
