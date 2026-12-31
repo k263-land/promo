@@ -1066,7 +1066,7 @@ body.pcl.pcl-open .pcard .cnt{display:none}
    ㆍEXPIRES    : 자체 만료일 (YYYY-MM-DD). 이 날짜 이후 열람 시 차단 화면 표시.
                   월 단위 판촉이므로 익월 초로 설정해두면 구버전 방치 방지 가능. ""면 비활성.
    ════════════════════════════════════════════════════════════ */
-const APP_VER = "261239";
+const APP_VER = "261240";
 /* ★260801 비밀번호 화면 참고 안내 — meta.json의 gate_notice가 우선, 없을 때만 아래 기본값 사용.
    ⚠️ 문구는 meta.json으로 관리할 것. index.html을 고치면 URL 배포본 전체를 교체해야 한다. */
 const GATE_NOTICE_DEFAULT = [
@@ -3106,6 +3106,7 @@ document.addEventListener("click",e=>{
 /* ── 뷰 전환 ── */
 let currentPromo = null;
 function go(view, filterCode){
+  const _from=currentPromo;
   window.scrollTo(0,0);
   const hd=document.querySelector("header");
   if(view==="home"){
@@ -3223,8 +3224,8 @@ function go(view, filterCode){
     showScopeBadge();
   }
   syncStoreResetBtn();
-  if((pclMode==="store" && !hSearched) || (pclMode==="model" && !$("#mfResult").innerHTML && !document.querySelector('.mf-tab.on[data-tab="reco"],.mf-tab.active[data-tab="reco"]'))) pclMode="";
-  pclSync();   /* ★261238 상세에서 돌아오면 펼쳐 둔 조회 결과 유지 */
+  if(view==="home" && _from) pclMode="";   /* ★261240 판촉 상세에서 돌아오면 조회 영역은 접힌 상태 */
+  pclSync();
 }
 
 /* ── HOME: 통합 현황 ── */
@@ -3249,6 +3250,14 @@ function pcardSummary(p){
   const pct = pctMatch ? pctMatch[1] : "";
   const unit = P.unitText || (P.weekly ? "주차 단위" : "오픈 기간");
   return { nm, line: `${amt}${pct?" "+pct:""}<br>${unit}` };
+}
+/* ★261240 카드 표기 순서(27.1월~, 사용자 지정). 목록에 없는 판촉은 맨 뒤, 해당 월에 없는 판촉은 건너뜀 */
+const CARD_ORDER=["dapum","gudok","wbaby","allstar","lo_lg","inshop","close_mv","ss_smart","ss_model","ss_issue","ss_amount"];
+function sortPromoCards(){
+  if(!CUR_MONTH || CUR_MONTH<"2027-01") return;
+  const key=c=>{ const m=(c.getAttribute("onclick")||"").match(/'(.+?)'/), i=m?CARD_ORDER.indexOf(m[1]):-1; return i<0?99:i; };
+  document.querySelectorAll("#promoCardsWrap .promo-grid").forEach(g=>
+    [...g.children].map((c,i)=>[key(c),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(x=>g.appendChild(x[2])));
 }
 function renderPromoCards(){
   const wrap=$("#promoCardsWrap");
@@ -3330,6 +3339,7 @@ function renderPromoCards(){
     if(!cards && !extra) return "";   /* ★260804 카드·참고뷰 전무한 브랜드만 행 생략 */
     return `<div class="brand-row"><div class="brand ${bk}">${label}</div><div class="promo-grid">${cards}${extra}</div></div>`;
   }).join("");
+  sortPromoCards();
 }
 
 function initHome(){
